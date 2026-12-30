@@ -1,0 +1,1459 @@
+% =====================================================================
+%  BŞEÜ Bilgisayar Mühendisliği - Tasarım Çalışması I Raporu
+%  Tek dosya. Overleaf'te Compiler = pdfLaTeX. Şekiller 'sekiller' klasöründe olmalı.
+%  Kaynakça bu dosyanın sonundadır; BibTeX gerekmez.
+% =====================================================================
+\documentclass[12pt,a4paper,oneside]{report}
+
+% =====================================================================
+%  >>> SENİN DOLDURACAĞIN YERLER: YALNIZCA BU BLOK <<<
+%  Süslü parantezlerin { } İÇİNE yaz. Parantezleri silme.
+% =====================================================================
+\newcommand{\ogrencino}{21068203608}
+\newcommand{\teslimtarihi}{30 Aralık 2026}
+\newcommand{\derskodu}{}     % dersin kodu (boş kalabilir)
+\newcommand{\githublink}{}   % GitHub depo bağlantısını { } içine yapıştır
+
+% =====================================================================
+
+% ---------------------------------------------------------------- Sabit bilgiler (değiştirmene gerek yok)
+\newcommand{\ogrenciadi}{Zehra İPEK}
+\newcommand{\danisman}{Prof. Dr. Cihan KARAKUZU}
+\newcommand{\calismaturu}{Tasarım Çalışması I}
+\newcommand{\yil}{2026}
+\newcommand{\baslikTR}{SORUNSUZ GEÇİŞ KANITI VE YOL YAPISI BİLGİSİYLE KİTLE KAYNAKLI YOL HASARI TESPİTİNDE YANLIŞ ALARMLARIN AZALTILMASI}
+\newcommand{\baslikEN}{REDUCING FALSE ALARMS IN CROWDSOURCED ROAD DAMAGE DETECTION USING PROBLEM-FREE PASS EVIDENCE AND ROAD STRUCTURE INFORMATION}
+
+% ---------------------------------------------------------------- Paketler
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[turkish,shorthands=off]{babel}
+\usepackage{times}
+\usepackage{icomma}
+\usepackage[a4paper,left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm,footskip=1cm]{geometry}
+\usepackage{setspace}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage[labelsep=colon,font=normalsize]{caption}
+\usepackage{subfig}
+\usepackage{booktabs,multirow,array,tabularx,longtable}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{listings}
+\usepackage{titlesec}
+\usepackage[subfigure]{tocloft}
+\usepackage{enumitem}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+% ---------------------------------------------------------------- Satır aralığı ve paragraf
+\onehalfspacing
+\setlength{\parindent}{0.5cm}
+\setlength{\parskip}{6pt}
+\setlist{itemsep=2pt,topsep=4pt}
+
+% ---------------------------------------------------------------- Başlıklar
+\titleformat{\chapter}[block]{\centering\bfseries\large}{\thechapter}{0.5em}{}
+\titlespacing*{\chapter}{0pt}{0pt}{18pt}
+\titleformat{\section}{\bfseries\large}{\thesection}{1em}{}
+\titlespacing*{\section}{0pt}{18pt}{8pt}
+\titleformat{\subsection}{\bfseries\normalsize}{\thesubsection}{1em}{}
+\titlespacing*{\subsection}{0pt}{12pt}{6pt}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+
+% ---------------------------------------------------------------- Dizin adları
+\addto\captionsturkish{%
+  \renewcommand{\contentsname}{İÇİNDEKİLER}%
+  \renewcommand{\listfigurename}{ŞEKİLLER DİZİNİ}%
+  \renewcommand{\listtablename}{TABLOLAR DİZİNİ}%
+  \renewcommand{\bibname}{KAYNAKLAR}%
+  \renewcommand{\figurename}{Şekil}%
+  \renewcommand{\tablename}{Tablo}%
+}
+\floatname{algorithm}{Algoritma}
+\renewcommand{\lstlistingname}{Kod}
+
+% ---------------------------------------------------------------- İçindekiler biçimi
+\renewcommand{\cftchapfont}{\bfseries}
+\renewcommand{\cftchappagefont}{\bfseries}
+\renewcommand{\cftchapleader}{\hfill}
+\setlength{\cftbeforechapskip}{8pt}
+\renewcommand{\cfttoctitlefont}{\hfill\bfseries\large}
+\renewcommand{\cftaftertoctitle}{\hfill\hfill}
+\renewcommand{\cftloftitlefont}{\hfill\bfseries\large}
+\renewcommand{\cftafterloftitle}{\hfill}
+\renewcommand{\cftlottitlefont}{\hfill\bfseries\large}
+\renewcommand{\cftafterlottitle}{\hfill}
+\setlength{\cftbeforetoctitleskip}{0pt}\setlength{\cftaftertoctitleskip}{18pt}
+\setlength{\cftbeforeloftitleskip}{0pt}\setlength{\cftafterloftitleskip}{18pt}
+\setlength{\cftbeforelottitleskip}{0pt}\setlength{\cftafterlottitleskip}{18pt}
+\renewcommand{\cftfigpresnum}{Şekil }
+\renewcommand{\cfttabpresnum}{Tablo }
+\setlength{\cftfignumwidth}{5em}
+\setlength{\cfttabnumwidth}{5em}
+\setlength{\cftfigindent}{0pt}
+\setlength{\cfttabindent}{0pt}
+
+% Ön sayfa başlığı (numarasız, ortalı, içindekilere eklenir)
+\newcommand{\onbaslik}[2][toc]{%
+  \chapter*{#2}%
+  \ifx\relax#1\relax\else\addcontentsline{toc}{chapter}{#2}\fi}
+
+% ---------------------------------------------------------------- Kod görünümü
+\definecolor{kodyesil}{RGB}{34,120,60}
+\definecolor{kodmavi}{RGB}{30,70,150}
+\definecolor{kodgri}{RGB}{120,120,120}
+\lstset{language=Python,basicstyle=\ttfamily\scriptsize,keywordstyle=\color{kodmavi}\bfseries,
+  commentstyle=\color{kodgri}\itshape,stringstyle=\color{kodyesil},numbers=left,numberstyle=\tiny\color{kodgri},
+  numbersep=6pt,frame=single,rulecolor=\color{kodgri},breaklines=true,showstringspaces=false,
+  columns=fullflexible,keepspaces=true,
+  literate={ç}{{\c{c}}}1 {ğ}{{\u{g}}}1 {ı}{{\i}}1 {ö}{{\"o}}1 {ş}{{\c{s}}}1 {ü}{{\"u}}1
+           {Ç}{{\c{C}}}1 {Ğ}{{\u{G}}}1 {İ}{{\.I}}1 {Ö}{{\"O}}1 {Ş}{{\c{S}}}1 {Ü}{{\"U}}1
+           {λ}{{$\lambda$}}1 {τ}{{$\tau$}}1 {→}{{$\rightarrow$}}1}
+
+\graphicspath{{sekiller/}{./}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% =====================================================================
+\begin{document}
+
+\pagestyle{plain}
+\pagenumbering{roman}
+
+% ##################################################################### 1kapak.tex
+% ---------------------------------------------------------------- KAPAK
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+\onehalfspacing
+\textbf{T.C.}\\
+\textbf{BİLECİK ŞEYH EDEBALİ ÜNİVERSİTESİ}\\
+\textbf{MÜHENDİSLİK FAKÜLTESİ}\\
+\textbf{BİLGİSAYAR MÜHENDİSLİĞİ BÖLÜMÜ}
+
+\vspace{1.2cm}
+\includegraphics[width=3.6cm]{bseu_logo.png}
+
+\vspace{1.6cm}
+\textbf{\baslikTR}
+
+\vspace{1.8cm}
+\textbf{\ogrenciadi}\\
+\textbf{\ogrencino}
+
+\vspace{2.2cm}
+\textbf{DANIŞMAN}\\
+\textbf{\danisman}
+
+\vspace{1.2cm}
+\textbf{\if\relax\detokenize\expandafter{\derskodu}\relax\else\derskodu\ \fi\calismaturu}
+
+\vfill
+\textbf{BİLECİK \yil}
+\end{center}
+\end{titlepage}
+\setcounter{page}{2}
+
+% ##################################################################### 2bildirim.tex
+% ---------------------------------------------------------------- BİLDİRİM
+\onbaslik[]{BİLDİRİM}
+Bu çalışmada bütün bilgilerin etik davranış ve akademik kurallar çerçevesinde elde edildiğini ve yazım kurallarına uygun olarak hazırlanan bu çalışmada bana ait olmayan her türlü ifade ve bilginin kaynağına eksiksiz atıf yapıldığını bildiririm.
+
+\vspace{2cm}
+\begin{center}\textbf{DECLARATION}\end{center}
+I hereby declare that all information in this document has been obtained and presented in accordance with academic rules and ethical conduct. I also declare that, as required by these rules and conduct, I have fully cited and referenced all materials and results that are not original to this work.
+
+\vspace{2cm}
+\hfill\begin{tabular}{c}
+\textbf{İmza}\\[0.8cm]
+\textbf{\ogrenciadi}\\
+\textbf{Tarih: \teslimtarihi}
+\end{tabular}\hspace{1.5cm}
+
+% ##################################################################### 3onay.tex
+% ---------------------------------------------------------------- ONAY SAYFASI
+\clearpage
+\thispagestyle{plain}
+\begin{center}
+\textbf{T.C.}\\
+\textbf{BİLECİK ŞEYH EDEBALİ ÜNİVERSİTESİ}\\
+\textbf{MÜHENDİSLİK FAKÜLTESİ}\\
+\textbf{BİLGİSAYAR MÜHENDİSLİĞİ BÖLÜMÜ}
+
+\vspace{2.5cm}
+\textbf{\baslikTR}
+
+\vspace{2cm}
+\ogrenciadi
+
+\vspace{2cm}
+\renewcommand{\arraystretch}{2.2}
+\begin{tabular}{L{2.4cm}L{6.2cm}c}
+ & & \textbf{İmza}\\
+Danışman: & \danisman & \rule{4cm}{0.4pt}\\
+\end{tabular}
+\end{center}
+
+% ##################################################################### 4ozet.tex
+% ---------------------------------------------------------------- ÖZET (en fazla 250 kelime, kaynak ve kısaltma yok)
+\onbaslik{ÖZET}
+\begin{center}\textbf{\baslikTR}\end{center}
+\vspace{6pt}
+
+Araç içi sensörlerin ivme ve konum verileriyle yol hasarı tespiti düşük maliyetlidir, ancak kasis, frenleme ve araç farklılıkları çok sayıda yanlış alarma yol açmaktadır. Bu çalışma, yanlış alarmları azaltmak için önerilen iki katmanlı bir sistemin birinci katmanını, yani tek bir geçişe ait kısa sinyal penceresinin normal yol, bozuk yol veya kasis olarak sınıflandırılmasını ele almaktadır. Üç araçla toplanmış açık bir veri setinin beş sürüşünden 1,3 saniyelik 5.343 pencere çıkarılmış ve her pencereden zaman, frekans, açısal hız ve hız bilgisine dayanan 27 özellik hesaplanmıştır. Dikey ivme eşiği; aşırı öğrenme makinesi, destek vektör makinesi, rastgele orman ve k en yakın komşu yöntemleriyle karşılaştırılmıştır. Değerlendirmede bir aracın tamamen test için ayrıldığı düzen kullanılmış; yöntem ayarları ve alarm eşikleri yalnızca eğitim araçları üzerinde ızgara araması ve iç doğrulamayla seçilmiş, tüm yöntemler bozuk yolların yüzde doksanını yakalayacak biçimde aynı çalışma noktasına getirilmiştir.
+
+Makine öğrenmesi yöntemlerinin dördü de yanlış alarm sayısını eşik yöntemine göre yüzde 92 ile 95 arasında azaltmıştır. Destek vektör makinesi, rastgele orman ve k en yakın komşu arasındaki farklar istatistiksel olarak anlamlı bulunmamış, aşırı öğrenme makinesi ise bu üç yöntemden anlamlı biçimde daha fazla hata yapmıştır. Buna karşın titreşim düzeyi düşük araçta yakalama oranı belirgin biçimde düşmüş, kasislerin bir kısmı hâlâ bozuk yol olarak işaretlenmiş ve yalnızca parke ile toprak yolların kullanıldığı sınamada en iyi yöntemin yanlış alarm oranı bile yüzde elli düzeyinde kalmıştır. Bu bulgular, tek geçişli sınıflandırmanın tek başına yeterli olmadığını ve aynı noktadan geçen çok sayıda aracın kanıtını harita bilgisiyle birleştiren ikinci katmanın gerekliliğini desteklemektedir.
+
+\vspace{1cm}
+\begin{singlespace}\raggedright
+\noindent\textbf{Anahtar Kelimeler:} Yol Yüzeyi Hasar Tespiti, Kitle Kaynaklı Algılama, Yanlış Alarm Azaltma, Makine Öğrenmesi, Nesnelerin İnterneti
+\end{singlespace}
+
+% ##################################################################### 5abstract.tex
+% ---------------------------------------------------------------- ABSTRACT (at most 250 words, no citations or abbreviations)
+\onbaslik[]{ABSTRACT}
+\begin{center}\textbf{\baslikEN}\end{center}
+\vspace{6pt}
+
+\begin{otherlanguage}{english}
+Road damage detection from in-vehicle acceleration and position data is inexpensive, but speed bumps, braking and vehicle differences cause many false alarms. This study addresses the first layer of a proposed two-layer system: classifying a short window from a single pass as normal road, damaged road or speed bump. From five drives of a public dataset recorded with three vehicles, 5,343 windows of 1.3 seconds were extracted and 27 features based on time, frequency, angular rate and speed were computed. A vertical acceleration threshold was compared with an extreme learning machine, a support vector machine, a random forest and a k-nearest neighbour classifier. One vehicle was always held out for testing; model settings and alarm thresholds were chosen on the training vehicles alone by grid search with inner validation, and all methods were set to detect ninety percent of damaged road windows.
+
+All four machine learning methods reduced false alarms by 92 to 95 percent compared with the threshold. Differences between the support vector machine, random forest and k-nearest neighbour classifier were not statistically significant, while the extreme learning machine made significantly more errors. However, detection dropped for the vehicle with lower vibration levels, some speed bumps were still flagged as damage, and on cobblestone and dirt roads alone even the best method kept a false alarm rate near fifty percent. These findings show that single-pass classification alone is insufficient and support a second layer that combines evidence from many vehicles passing the same point with map information.
+\end{otherlanguage}
+
+\vspace{1cm}
+\begin{singlespace}\raggedright
+\noindent\textbf{Keywords:} Road Surface Damage Detection, Crowdsourced Sensing, False Alarm Reduction, Machine Learning, Internet of Things
+\end{singlespace}
+
+% ##################################################################### 6onsoz.tex
+% ---------------------------------------------------------------- ÖNSÖZ
+\onbaslik{ÖNSÖZ}
+Tasarım çalışmamın başından sonuna kadar emeği geçen ve beni bu konuya yönlendiren saygı değer hocam ve danışmanım Sayın \danisman'a tüm katkılarından ve hiç eksiltmediği desteğinden dolayı teşekkür ederim.
+
+Bu çalışmada kullanılan açık veri setini paylaşan araştırmacılara da teşekkür ederim.
+
+\vspace{2cm}
+\hfill\begin{tabular}{c}
+\textbf{İmza}\\[0.8cm]
+\textbf{\ogrenciadi}\\
+\textbf{Tarih: \teslimtarihi}
+\end{tabular}\hspace{1.5cm}
+
+
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{İÇİNDEKİLER}
+\tableofcontents
+
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{ŞEKİLLER DİZİNİ}
+\listoffigures
+
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{TABLOLAR DİZİNİ}
+\listoftables
+
+% ##################################################################### 9simge_kisaltma.tex
+% ---------------------------------------------------------------- SİMGELER VE KISALTMALAR
+\onbaslik{SİMGELER VE KISALTMALAR}
+\begin{singlespace}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{L{2.2cm}L{12.5cm}}
+\multicolumn{2}{l}{\textbf{Simgeler}}\\[4pt]
+$a_z$ & Dikey eksendeki ivme (m/s$^2$)\\
+$a_{z,\max}$ & Pencere içinde dikey ivmenin ortalamadan en büyük mutlak sapması\\
+$\tau$ & Eşik yönteminin karar eşiği\\
+$\theta_m$ & $m$ yönteminin alarm eşiği\\
+$L$ & ELM gizli katman nöron sayısı\\
+$\lambda$ & ELM düzenlileştirme katsayısı\\
+$\boldsymbol{\beta}$ & ELM çıkış ağırlıkları\\
+$C$ & SVM hata cezası katsayısı\\
+$\gamma$ & RBF çekirdek genişlik parametresi\\
+$k$ & KNN komşu sayısı\\
+$n_h$, $n_s$ & Bir yol noktasındaki hasar bildiren ve sorunsuz geçiş sayısı\\
+$w$ & Sorunsuz geçiş ağırlığı\\
+$s_p$ & Yol noktası karar puanı\\
+$G$ & Gini safsızlığı\\[10pt]
+\multicolumn{2}{l}{\textbf{Kısaltmalar}}\\[4pt]
+ELM & Aşırı Öğrenme Makinesi (Extreme Learning Machine)\\
+FAR & Yanlış Alarm Oranı (False Alarm Rate)\\
+FDR & Yanlış Keşif Oranı (False Discovery Rate)\\
+FN & Yanlış Negatif (False Negative)\\
+FP & Yanlış Pozitif (False Positive)\\
+GA & Güven Aralığı\\
+GPS & Küresel Konumlama Sistemi (Global Positioning System)\\
+IMU & Ataletsel Ölçüm Birimi (Inertial Measurement Unit)\\
+IoT & Nesnelerin İnterneti (Internet of Things)\\
+KNN & k En Yakın Komşu (k-Nearest Neighbors)\\
+OSM & OpenStreetMap\\
+PVS & Pasif Araç Sensörleri Veri Seti (Passive Vehicular Sensors)\\
+R & Yakalama Oranı, Duyarlılık (Recall)\\
+RBF & Radyal Tabanlı Fonksiyon (Radial Basis Function)\\
+RF & Rastgele Orman (Random Forest)\\
+SVM & Destek Vektör Makinesi (Support Vector Machine)\\
+TN & Doğru Negatif (True Negative)\\
+TP & Doğru Pozitif (True Positive)\\
+\end{longtable}
+\end{singlespace}
+
+
+\clearpage
+\pagenumbering{arabic}
+
+% ##################################################################### 10giris.tex
+% =====================================================================
+\chapter{GİRİŞ}\label{bol:giris}
+% =====================================================================
+
+Yol yüzeyi bozuklukları sürüş güvenliğini, araç bakım maliyetlerini ve yakıt tüketimini olumsuz etkilemektedir. Türkiye'de kent içi yolların bakımı belediyelerin \cite{belediye5393}, büyükşehirlerde ana yolların bakımı büyükşehir belediyelerinin \cite{buyuksehir5216}, devlet ve il yollarının bakımı ise Karayolları Genel Müdürlüğünün \cite{cbk4} yasal görevidir. Bu birimler sınırlı saha ekibiyle hangi noktaya öncelik vereceğine karar vermek zorundadır. Araçlardaki akıllı telefonların ve düşük maliyetli sensörlerin ivmeölçer ve konum verileriyle yolların sürekli izlenmesi bu nedenle uzun süredir çalışılan bir konudur \cite{sattar2018review}.
+
+Bu raporda, TÜBİTAK 2209-A programına sunulan ve kabul edilen ``Sorunsuz Geçiş Kanıtı ve Yol Yapısı Bilgisiyle Kitle Kaynaklı Yol Hasarı Tespitinde Yanlış Alarmların Azaltılması'' başlıklı projenin Tasarım Çalışması I kapsamında gerçekleştirilen bölümü sunulmaktadır. Bu dönemde projenin birinci katmanı olan tek geçişli sınıflandırma, açık bir veri seti üzerinde beş yöntemle uygulanmış ve karşılaştırılmıştır.
+
+\section{Problemin Tanımı ve Önemi}\label{sec:problem}
+
+Yol bakımında asıl hedef, bozuklukları büyümeden ve sürücüye zarar vermeden önce görmek ve müdahaleyi buna göre planlamaktır. Bugün hasar bilgisi büyük ölçüde vatandaş şikâyetlerine ve ekiplerin periyodik saha turlarına dayanmaktadır. Araçlardan sürekli gelen sensör verileriyle hangi noktanın bozulmaya başladığı önceden görülebilirse bakım birimleri ekip, malzeme ve bütçeyi önceliklere göre planlayabilir ve gereksiz saha çıkışlarını azaltabilir.
+
+Bu kazanım ancak üretilen uyarılar güvenilir olduğunda elde edilebilir. Araç bir çukura girdiğinde ivmeölçer ani bir sarsıntı kaydeder; ancak kasis, demiryolu geçidi, rögar kapağı ve trafik ışığında yapılan sert fren de benzer bir iz bırakır. Ayrıca aynı yol bozukluğu, süspansiyonu farklı iki araçta farklı genlikte sarsıntı üretir. Yanlış alarm üreten bir sistem ekipleri sağlam noktalara gönderir, zaman ve yakıt kaybına yol açar ve bir süre sonra uyarılara olan güveni ortadan kaldırır. Bu nedenle yanlış alarmların azaltılması, kitle kaynaklı izlemenin bakım planlamasında gerçekten kullanılabilmesi için temel bir koşuldur.
+
+Proje, On İkinci Kalkınma Planı'nın \cite{kalkinma12} ulaştırmada dijital uygulamaları ve yerel yönetimlerin akıllı şehir kapasitesini destekleyen politikalarıyla ve 2030 Sanayi ve Teknoloji Stratejisi'nin \cite{sanayi2030} Nesnelerin İnterneti ekosistemini geliştirmeye yönelik stratejileriyle ilişkilidir.
+
+\section{Literatür Taraması}\label{sec:literatur}
+
+Bu soruna yönelik çalışmalar iki aşamada gelişmiştir: tek bir geçişten tespit ve çok sayıda aracın bildirimlerinin birleştirilmesi.
+
+\textbf{Tek geçişten tespit.} İlk çalışmalar tek bir araçtaki sarsıntıdan anomali tespitine odaklanmıştır. Mohan vd. \cite{mohan2008nericell}, telefonun araç içindeki yönelimini düzelterek frenlemeyi boylamsal ivmeyle, yol sarsıntılarını ise düşük ve yüksek hızlar için iki ayrı dikey ivme yöntemiyle tespit etmiş; tek geçişte gerçek sarsıntıların önemli bir kısmının kaçırılabildiğini göstermiştir. Bu çalışmada planlı kasisler çukurlardan ayrılmamıştır. Mednis vd. \cite{mednis2011} Z-THRESH, Z-DIFF, STDEV(Z) ve G-ZERO adlı dört eşik tabanlı yöntemi karşılaştırmıştır. Sonraki çalışmalarda makine öğrenmesi yöntemleri öne çıkmıştır. Wu vd. \cite{wu2020} zaman ve frekans özellikleriyle lojistik regresyon, SVM ve RF'yi karşılaştırmış ve çukur sınıfında en iyi sonucu RF ile almıştır (F1: RF 0,81, SVM 0,75). Aynı çalışmada kasis sınıfında yalnızca 13 örnek bulunduğundan bu sınıfın başarımı güvenilir biçimde raporlanamamış, farklı yol koşullarına aktarımda başarımın belirgin biçimde düştüğü gösterilmiştir. Varona vd. \cite{varona2020} derin öğrenme yaklaşımlarıyla çukurları kasislerden ve sürücü hareketlerinden ayırmayı araştırmıştır. Bu çalışmalar tek bir geçişin güvenilir olmadığını ve sonucun araç, hız ve sürüş biçimine bağlı olduğunu ortaya koymaktadır.
+
+\textbf{Çok araçlı birleştirme.} Tek geçişin güvenilmezliğine karşı birçok araçtan gelen bildirimlerin birleştirilmesi önerilmiştir. Pothole Patrol bir noktayı ancak en az dört farklı sürüşte tespit edildiğinde çukur olarak kabul etmektedir \cite{eriksson2008pothole}. CRATER çukur ve kasisleri telefonda tespit edip bulutta birleştirmekte ve çukurlarda yaklaşık \%10, kasislerde \%5 yanlış alarm bildirmektedir \cite{kalim2016crater}. Li vd. \cite{li2019crowd} dalgacık dönüşümüyle tespit edilen anomalileri yoğunluk tabanlı kümelemeyle birleştirmiş, Zhong vd. \cite{zhong2019} 13 araçlık gerçek veriyle her aracın güvenilirliğini öğrenerek çukur boyutunu tahmin etmiştir. Projenin karar katmanına en yakın çalışma Sattar vd.'nin \cite{sattar2022} olasılıksal birleştirme yöntemidir; bu yöntemde tespit edilen olaylar GPS doğruluğu, gidiş yönü ve zamana göre kümelenmekte, ancak aynı noktadan anomali bildirmeden geçen araçlar ayrı bir gözlem olarak ele alınmamaktadır.
+
+İncelenen çalışmaların özeti Tablo~\ref{tab:literatur}'de verilmiştir.
+
+\begin{table}[!ht]
+\centering
+\caption{Literatür özeti}\label{tab:literatur}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{singlespace}
+\begin{tabularx}{\textwidth}{L{2.2cm}L{2.2cm}YYY}
+\toprule
+\textbf{Yazar (Yıl)} & \textbf{Konu} & \textbf{Metodoloji} & \textbf{Sonuçlar} & \textbf{Eksiklikler / Öneriler}\\
+\midrule
+Mohan vd. (2008) \cite{mohan2008nericell} & Tek geçişte sarsıntı ve fren tespiti & Yönelim düzeltme, iki hız rejimi için dikey ivme kuralları & Gerçek sarsıntıların bir kısmı tek geçişte kaçırılabiliyor & Kasis çukurdan ayrılmamış\\
+Mednis vd. (2011) \cite{mednis2011} & Çukur tespiti & Dört eşik tabanlı yöntem (Z-THRESH, Z-DIFF, STDEV(Z), G-ZERO) & Eşik yöntemleri telefonda gerçek zamanlı çalışabiliyor & Eşik araç ve hıza bağlı\\
+Wu vd. (2020) \cite{wu2020} & Çukur tespiti & Zaman ve frekans özellikleri; lojistik regresyon, SVM, RF & Çukur F1: RF 0,81, SVM 0,75 & Kasis sınıfında 13 örnek; farklı yollara aktarımda düşüş\\
+Varona vd. (2020) \cite{varona2020} & Çukur, kasis ve sürücü hareketi ayrımı & CNN, LSTM, rezervuar hesaplama & Derin modellerle tek geçişte ayrım araştırılmış & Tek geçişe dayalı\\
+Eriksson vd. (2008) \cite{eriksson2008pothole} & Çok araçlı birleştirme & En az dört farklı sürüşte tespit kuralı & Tekil yanlış alarmlar elenebiliyor & Geçiş sayısını dikkate almıyor\\
+Kalim vd. (2016) \cite{kalim2016crater} & Kitle kaynaklı çukur ve kasis & Telefonda sınıflandırma, bulutta birleştirme & Yanlış alarm: çukur \%10, kasis \%5 & Sorunsuz geçişler karara katılmıyor\\
+Zhong vd. (2019) \cite{zhong2019} & Çukur boyutu tahmini & 13 araç, araç güvenilirliğine göre ağırlıklandırma & Çok araçlı boyut tahmini & Hasarın varlığına karar vermiyor\\
+Sattar vd. (2022) \cite{sattar2022} & Olasılıksal kitle kaynaklı birleştirme & GPS doğruluğu, yön ve zamana göre kümeleme & Şiddet olasılıkları birleştiriliyor & Sorunsuz geçişler ayrı gözlem değil\\
+\bottomrule
+\end{tabularx}
+\end{singlespace}
+\end{table}
+
+\textbf{Literatürdeki boşluk.} İncelenen çalışmalarda, bir yol noktasından hasar bildirmeden geçen araçların o noktanın nihai kararına sınırlı karşı kanıt olarak katıldığı bir yönteme rastlanmamıştır. Örneğin dört geçişin dördünde bildirim gelen bir nokta ile otuz geçişin yalnızca dördünde bildirim gelen bir nokta, ``en az dört bildirim'' kuralında aynı kararı almaktadır. Öte yandan tespit edilmeyen bir geçiş yolun sağlam olduğunu kanıtlamaz; GPS hatası ve sürücülerin çukurdan kaçınması bu bilgiyi zayıflatır \cite{eriksson2008pothole}. İkinci bir boşluk, kasis ayrımı ve harita bilgisi gibi yanlış alarmı azaltmaya yönelik bileşenlerin farklı çalışmalarda ayrı ayrı kullanılması ve tek başına ya da birlikte etkilerinin aynı veri ve aynı hasar yakalama düzeyinde karşılaştırılmamasıdır.
+
+\section{Projenin Amacı ve Bu Çalışmanın Kapsamı}\label{sec:amac}
+
+Projenin amacı, yol bakımından sorumlu kamu birimlerinin sınırlı saha ekiplerini gerçekten hasarlı noktalara yönlendirebilmesi için, araçlardan toplanan sensör verileriyle üretilen hasar bildirimlerindeki yanlış alarmları azaltan ve bunu ölçülebilir biçimde gösteren bir karar yaklaşımı geliştirmektir. Önerilen sistem iki katmandan oluşmaktadır (Bölüm~\ref{sec:sistem}):
+
+\begin{itemize}
+\item \textbf{Katman 1 (tek geçiş):} Bir aracın bir geçişindeki kısa sensör penceresini normal yol, bozuk yol veya kasis olarak sınıflandırır.
+\item \textbf{Katman 2 (yol noktası):} Aynı noktadan geçen tüm araçların kararlarını birleştirir; sorunsuz geçişleri sınırlı ağırlıklı karşı kanıt olarak sayar ve OpenStreetMap'ten alınan trafik ışığı, dur levhası ve kasis bilgisini karara katar.
+\end{itemize}
+
+TÜBİTAK önerisi on iki aylık bir çalışma planı içermektedir. Tasarım Çalışması I kapsamında bu planın birinci katmanı ele alınmış ve aşağıdaki sorulara cevap aranmıştır:
+
+\begin{enumerate}[label=(\roman*)]
+\item Makine öğrenmesi yöntemleri, aynı hasar yakalama oranında basit bir dikey ivme eşiğinden daha az yanlış alarm üretir mi? (Önerideki H4a hipotezi.)
+\item Dört makine öğrenmesi yöntemi (ELM, SVM, RF, KNN) arasında anlamlı bir fark var mıdır?
+\item Model eğitimde görmediği bir araçta test edildiğinde başarım ne kadar düşmektedir?
+\item Tek geçişli sınıflandırma kasisleri ve zemin türünü ne ölçüde ayırabilmektedir; yani ikinci katmana gerçekten ihtiyaç var mıdır?
+\end{enumerate}
+
+Bu sorular, üç araçla toplanmış açık PVS veri seti \cite{menegazzo2020pvs} üzerinde iki deneyle incelenmiştir. Deney 1'de eşik yöntemi ile RF karşılaştırılmış, Deney 2'de beş yöntemin tamamı aynı protokolle değerlendirilmiştir. Karar katmanı, nokta başına çok sayıda geçiş gerektirdiğinden ve açık veri setlerinde bu koşul sağlanmadığından (Bölüm~\ref{sec:sistem}) bu dönemin kapsamı dışında bırakılmıştır.
+
+\section{Raporun Düzeni}
+
+Bölüm~\ref{bol:yontem}'de kullanılan yazılımlar, önerilen sistem, veri seti, ön işleme, özellikler, sınıflandırma yöntemleri ve değerlendirme düzeni anlatılmaktadır. Bölüm~\ref{bol:uygulama}'te deneylerin uygulanışı ve veri setinin incelenmesi, Bölüm~\ref{bol:bulgular}'te bulgular ve tartışma sunulmaktadır. Bölüm~\ref{bol:sonuc}'te genel değerlendirme, karşılaşılan zorluklar ve sonraki aşama için öneriler verilmekte, Bölüm~\ref{bol:ekler}'da kod ve ayrıntılı sonuçlar yer almaktadır.
+
+% ##################################################################### 11yazilim_yontem.tex
+% =====================================================================
+\chapter{KULLANILAN YAZILIMLAR VE YÖNTEMLER}\label{bol:yontem}
+% =====================================================================
+
+Bu bölümde çalışmada kullanılan yazılım araçları, önerilen iki katmanlı sistem, veri seti, ön işleme ve özellik çıkarımı adımları, karşılaştırılan sınıflandırma yöntemleri ve değerlendirme düzeni anlatılmaktadır.
+
+\section{Kullanılan Yazılımlar ve Kütüphaneler}\label{sec:yazilim}
+
+Tüm çalışma Python 3 programlama diliyle yürütülmüştür. Kullanılan kütüphaneler ve kullanım amaçları Tablo~\ref{tab:yazilim}'de verilmiştir. Sayısal hesaplamalar için NumPy \cite{harris2020numpy}, veri tabloları için pandas \cite{mckinney2010pandas}, sinyal filtreleme ve istatistiksel testler için SciPy \cite{virtanen2020scipy}, makine öğrenmesi modelleri ve ölçütler için scikit-learn \cite{pedregosa2011sklearn}, grafikler için Matplotlib \cite{hunter2007matplotlib} kullanılmıştır. ELM yöntemi scikit-learn içinde bulunmadığından NumPy ile ayrıca kodlanmıştır (Bölüm~\ref{sec:elm}). Kodlar Visual Studio Code ortamında yazılmış ve komut satırından çalıştırılmış, rapor \LaTeX{} ile hazırlanmıştır.
+
+\begin{table}[!ht]
+\centering
+\caption{Kullanılan yazılımlar ve kütüphaneler}\label{tab:yazilim}
+\begin{tabular}{llL{8.2cm}}
+\toprule
+\textbf{Yazılım} & \textbf{Sürüm} & \textbf{Kullanım amacı}\\
+\midrule
+Python & 3.13 & Programlama dili\\
+NumPy & 2.5 & Dizi işlemleri, ELM'nin matris çözümü\\
+pandas & 3.0 & Veri okuma, pencere tabloları\\
+SciPy & 1.18 & Butterworth filtresi, çarpıklık ve basıklık, binom testi\\
+scikit-learn & 1.9 & SVM, RF, KNN, standartlaştırma, F1 ölçütleri\\
+Matplotlib & 3.11 & Grafikler\\
+Visual Studio Code & -- & Kod düzenleme ve çalıştırma\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Önerilen İki Katmanlı Sistem}\label{sec:sistem}
+
+Önerilen sistemin genel işlem akışı Şekil~\ref{fig:sistem}'de verilmiştir. Bu raporda gerçekleştirilen kısım birinci katmandır; ikinci katman projenin sonraki aşamasında pilot veriyle sınanacaktır.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[
+  kutu/.style={draw=black!70,fill=blue!6,rounded corners=2pt,align=center,minimum width=3.3cm,minimum height=1.25cm,font=\small},
+  kutu2/.style={kutu,fill=black!4,draw=black!45,text=black!75},
+  ok/.style={-{Latex[length=2.2mm]},thick,black!70},
+  node distance=0.55cm and 0.6cm]
+\node[kutu] (veri) {Veri\\[-2pt]\footnotesize PVS (3 araç)};
+\node[kutu,right=of veri] (on) {Ön işleme\\[-2pt]\footnotesize hız, filtre, 1,3 sn pencere};
+\node[kutu,right=of on] (oz) {Özellik çıkarımı\\[-2pt]\footnotesize 27 özellik};
+\node[kutu,below=of oz] (sin) {Sınıflandırma\\[-2pt]\footnotesize Eşik, ELM, SVM, RF, KNN};
+\node[kutu,left=of sin] (deg) {Değerlendirme\\[-2pt]\footnotesize araç bazlı test, FAR};
+\node[kutu,left=of deg] (cik) {Pencere kararı\\[-2pt]\footnotesize normal / bozuk / kasis};
+\draw[ok] (veri) -- (on); \draw[ok] (on) -- (oz); \draw[ok] (oz) -- (sin); \draw[ok] (sin) -- (deg); \draw[ok] (deg) -- (cik);
+\begin{scope}[on background layer]
+\node[draw=blue!50!black,thick,fill=blue!2,rounded corners=4pt,inner sep=9pt,fit=(veri)(oz)(sin)(cik),label={[font=\small\bfseries,anchor=south west]north west:Katman 1: tek geçiş (bu raporda gerçekleştirildi)}] (k1) {};
+\end{scope}
+\node[kutu2,below=1.75cm of cik] (esle) {Yol noktası eşleme\\[-2pt]\footnotesize 15 m segment, $n_h$, $n_s$};
+\node[kutu2,right=of esle] (karar) {Karar puanı $s_p$\\[-2pt]\footnotesize sorunsuz geçiş ağırlığı $w$};
+\node[kutu2,right=of karar,fill=orange!8] (osm) {Yol bağlamı\\[-2pt]\footnotesize OSM: ışık, dur, kasis};
+\node[kutu2,below=of karar] (panel) {Harita tabanlı\\[-2pt]\footnotesize inceleme paneli};
+\draw[ok,black!45] (esle) -- (karar); \draw[ok,black!45] (osm) -- (karar); \draw[ok,black!45] (karar) -- (panel);
+\begin{scope}[on background layer]
+\node[draw=black!40,thick,dashed,rounded corners=4pt,inner sep=9pt,fit=(esle)(osm)(panel),label={[font=\small\bfseries,text=black!60,anchor=south west]north west:Katman 2: yol noktası (sonraki aşama, pilot veri)}] (k2) {};
+\end{scope}
+\draw[ok] (k1.south -| osm) -- (k2.north -| osm);
+\end{tikzpicture}
+\caption{Önerilen iki katmanlı sistemin genel işlem akışı}\label{fig:sistem}
+\end{figure}
+
+\textbf{Katman 1} tek bir geçişin kısa zaman penceresine normal yol, bozuk yol ya da kasis etiketi verir. Bu katmanın başarımı pencere düzeyinde ölçülür. \textbf{Katman 2} aynı yol noktasından geçen tüm araçların çıktılarını birleştirir. Bir nokta $p$ için $n_h$ hasar bildiren, $n_s$ sorunsuz geçiş sayısı olmak üzere karar puanı
+\begin{equation}
+s_p=\frac{n_h+1}{n_h+w\,n_s+2},\qquad w\in[0,1]
+\label{eq:sp}
+\end{equation}
+biçiminde tanımlanmıştır. Bu ifade $w=1$ iken Beta(1,1) önseli altında bildirim olasılığının sonsal ortalamasına eşittir \cite{gelman2013}; az gözlemli noktalarda puanı 0,5'e çekerek tek bir bildirimin aşırı güven üretmesini önler. Sorunsuz bir geçiş, bir bildirim kadar güçlü kanıt olmadığından $w<1$ ağırlığıyla sayılır. Örneğin $w=0,5$ iken dört geçişin dördünde bildirim gelen bir noktanın puanı $5/6\approx0,83$, otuz geçişin dördünde bildirim gelen bir noktanın puanı $5/19\approx0,26$'dır; ``en az dört bildirim'' kuralı ise iki noktaya aynı kararı verir. Trafik ışığı ve dur levhasına yakın noktalarda karar eşiği yükseltilecek, OpenStreetMap'te \cite{haklay2008osm} kasis olarak işaretli noktalarda kasis tahminleri hasar bildirimi sayılmayacaktır.
+
+Karar katmanının sınanması nokta başına çok sayıda geçiş gerektirir. Öneri aşamasında yapılan ön çalışmada RoadSens-4M veri setindeki \cite{khandakar2026roadsens} 3.082 hücrenin \%98,3'ünden yalnızca bir kez geçildiği ve en fazla geçiş sayısının 4 olduğu görülmüştür (Şekil~\ref{fig:oncalisma}). PVS'de ise bir hücreye en fazla iki kez gelinmiştir. Bu nedenle açık veri setleri birinci katman için yeterli, ikinci katman için yetersizdir; karar katmanı Sakarya'da toplanacak pilot veriyle sınanacaktır.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.85\textwidth]{on_calisma_hucre.png}
+\caption{RoadSens-4M veri setinde 15 m $\times$ 15 m hücrelerden geçen oturum sayısının dağılımı (öneri aşamasındaki ön çalışma)}\label{fig:oncalisma}
+\end{figure}
+
+\section{Veri Seti}\label{sec:veri}
+
+Çalışmada PVS (Passive Vehicular Sensors) veri seti \cite{menegazzo2020pvs} kullanılmıştır. Veri seti Brezilya'da üç farklı araçla, üç farklı güzergâhta yapılan dokuz sürüşten oluşmakta ve araç gövdesine sabitlenmiş ataletsel sensörlerden 100 Hz ivme ve açısal hız ölçümlerini, 1 Hz GPS konumlarını içermektedir. Sensörler araca sabit monte edildiğinden, telefon verisinde gerekli olan eksen döndürme işlemine ihtiyaç duyulmamıştır. Bu çalışmada telefonun araç içindeki konumuna en yakın olan torpido üzerindeki sensörün verileri kullanılmıştır.
+
+Veri setinde her örnek için yüzey türü (asfalt, parke, toprak), yol kalitesi (iyi, orta, kötü) ve kasis etiketleri bulunmaktadır. PVS'nin asıl amacı yüzey türü sınıflandırmasıdır; bu nedenle etiketler projedeki sınıflara Tablo~\ref{tab:etiket}'deki gibi eşlenmiştir. Yüzey türü bir hasar etiketi olarak kullanılmamış, yalnızca Bölüm~\ref{sec:saglamlik}'teki sınamada kontrol değişkeni olarak kullanılmıştır. ``Kötü kalite'' etiketi çukur ile eşdeğer değildir; genel olarak bozuk ve düzensiz yüzeyi ifade eder.
+
+\begin{table}[!ht]
+\centering
+\caption{PVS etiketlerinin projedeki sınıflara eşlenmesi}\label{tab:etiket}
+\begin{tabular}{lll}
+\toprule
+\textbf{PVS etiketi} & \textbf{Proje sınıfı} & \textbf{Not}\\
+\midrule
+İyi kalite & normal & \\
+Orta kalite & -- & Ana deneyde kullanılmadı\\
+Kötü kalite & bozuk & Çukurla eşdeğer değil\\
+Kasis (asfalt veya parke) & kasis & Kalite etiketinden önceliklidir\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Bu aşamada her aracın en az bir sürüşü bulunacak şekilde beş sürüş kullanılmıştır: PVS 1, 2 ve 3 (araç 1), PVS 4 (araç 2) ve PVS 7 (araç 3). Sürüş ve sınıf bazında pencere sayıları Bölüm~\ref{sec:veriinceleme}'de verilmiştir.
+
+\section{Ön İşleme ve Pencereleme}\label{sec:onisleme}
+
+\textbf{Hız hesabı.} GPS konumu saniyede bir güncellendiğinden, konumun değiştiği ardışık iki an arasındaki mesafe haversine formülüyle hesaplanmıştır:
+\begin{equation}
+d=2R\arcsin\sqrt{\sin^2\!\left(\frac{\Delta\varphi}{2}\right)+\cos\varphi_1\cos\varphi_2\sin^2\!\left(\frac{\Delta\lambda}{2}\right)}
+\label{eq:haversine}
+\end{equation}
+Burada $\varphi$ enlemi, $\lambda$ boylamı, $R=6371$ km Dünya yarıçapını göstermektedir. Hız $v=3,6\,d/\Delta t$ (km/sa) olarak bulunmuş, 0--120 km/sa aralığına sınırlanmış, üç noktalı kayan medyanla yumuşatılmış ve ara örneklere doğrusal ara değerlemeyle aktarılmıştır.
+
+\textbf{Filtreleme.} Motor titreşimi gibi yüksek frekanslı gürültüyü bastırmak için ivme ve açısal hız sinyallerine 20 Hz kesim frekanslı, dördüncü dereceden Butterworth alçak geçiren filtre uygulanmıştır. Filtre ileri ve geri yönde çalıştırılarak (sıfır faz) olayların zaman konumunun kayması önlenmiştir.
+
+\textbf{Pencereleme.} Sinyal, Wu vd. \cite{wu2020} ile uyumlu olarak 1,3 saniyelik (130 örnek) ve \%50 örtüşmeli (65 örnek kayma) pencerelere bölünmüştür. 50 km/sa hızda bir pencere yaklaşık 18 m yola karşılık gelmektedir.
+
+\textbf{Pencere etiketi.} Bir pencereye etiket verilirken şu kurallar sırasıyla uygulanmıştır:
+\begin{enumerate}
+\item Pencerenin en az yarısı kasis etiketliyse pencere \emph{kasis} olarak etiketlenir. Kasis kısa süren bir olay olduğundan bu oran düşük tutulmuştur.
+\item Pencerede kasis etiketi var ancak oranı yarıdan azsa pencere kasisin kenarı kabul edilerek atılır.
+\item Pencerenin en az \%80'i aynı kalite etiketine sahipse ve bu etiket iyi ya da kötü ise pencere \emph{normal} ya da \emph{bozuk} olarak etiketlenir.
+\item Geri kalan pencereler (orta kalite veya karışık pencereler) atılır.
+\end{enumerate}
+Her pencerenin yüzey türü, pencere içinde en sık görülen yüzey etiketi olarak kaydedilmiştir. Üç sınıftan örnek pencereler Şekil~\ref{fig:ornek} ile gösterilmiştir. Normal yolda dikey ivme küçük ve düzenli, bozuk yolda sürekli ve yüksek genlikli, kasiste ise kısa süreli ve belirgin bir darbe biçimindedir.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{ornek_sinyal.pdf}
+\caption{Üç sınıftan örnek dikey ivme kesitleri (PVS 1, filtrelenmiş, arka plan rengi örnek etiketini gösterir)}\label{fig:ornek}
+\end{figure}
+
+\section{Özellik Çıkarımı}\label{sec:ozellik}
+
+Her pencereden Tablo~\ref{tab:ozellik}'te listelenen 27 özellik çıkarılmıştır. İvme ve açısal hız özellikleri hesaplanmadan önce her eksenden pencere ortalaması çıkarılmıştır; böylece yerçekimi ve sensör sapması gibi yavaş bileşenler giderilmiştir. $N=130$ örnekli bir pencerede $x_i$ ortalaması çıkarılmış sinyal olmak üzere başlıca özellikler şöyle tanımlanmıştır:
+\begin{align}
+\sigma&=\sqrt{\frac{1}{N}\sum_{i=1}^{N}x_i^2}, &
+A_{pp}&=\max_i x_i-\min_i x_i, &
+x_{\max}&=\max_i |x_i|,
+\label{eq:ozellik}\\
+E_b&=\frac{1}{N}\sum_{f\in b}|X(f)|^2, &
+X&=\mathrm{FFT}(a_z). && \nonumber
+\end{align}
+Ortalaması sıfıra çekilmiş sinyalde standart sapma ve RMS değerleri birbirine eşittir; her iki özellik de kodda ayrı sütunlar olarak tutulmuştur. Frekans bant enerjileri $E_b$ kısa darbe ile sürekli titreşimi frekans içeriğinden ayırmak için kullanılmıştır \cite{wu2020}. Açısal hız özellikleri, çukurun genellikle tek tekerleği etkileyerek yuvarlanma, kasisin ise iki tekerleği birlikte etkileyerek yunuslama hareketi üretmesi nedeniyle eklenmiştir \cite{khandakar2025rajshahi}. Ortalama hız ise sarsıntının sinyal biçiminin hıza göre değişmesi nedeniyle özellik olarak kullanılmıştır \cite{mohan2008nericell}.
+
+\begin{table}[!ht]
+\centering
+\caption{Her pencereden çıkarılan 27 özellik}\label{tab:ozellik}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{L{4.4cm}L{6.6cm}c}
+\toprule
+\textbf{Grup} & \textbf{Özellikler} & \textbf{Sayı}\\
+\midrule
+İvme, üç eksen ($x$, $y$, $z$) & Standart sapma, tepe-tepe genlik, en büyük mutlak değer, RMS & 12\\
+Dikey ivme ($z$) dağılımı & Çarpıklık, basıklık, en küçük, en büyük & 4\\
+Dikey ivme ($z$) frekans & Bant enerjileri: 0--2, 2--5, 5--10, 10--20 Hz & 4\\
+Açısal hız, üç eksen & Standart sapma, tepe-tepe genlik & 6\\
+Hız & Pencere ortalama hızı (km/sa) & 1\\
+\midrule
+\multicolumn{2}{r}{\textbf{Toplam}} & \textbf{27}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Sınıflandırma Yöntemleri}\label{sec:yontemler}
+
+Dört makine öğrenmesi yöntemi, farklı öğrenme ilkelerini temsil ettikleri için seçilmiştir: ELM hızlı eğitilen bir yapay sinir ağı, SVM marjı en büyükleyen bir çekirdek yöntemi, RF bir topluluk yöntemi, KNN ise örnek tabanlı bir yöntemdir. Böylece sonucun tek bir öğrenme yaklaşımına bağlı kalmaması amaçlanmıştır. Bu yöntemler, literatürdeki temel yaklaşımı temsil eden bir eşik yöntemiyle karşılaştırılmıştır.
+
+Bozuk yol ve kasis pencereleri normal pencerelere göre az olduğundan, ELM, SVM ve RF'de sınıf ağırlıkları
+\begin{equation}
+w_c=\frac{N}{K\,N_c}
+\label{eq:sinifagirlik}
+\end{equation}
+biçiminde kullanılmıştır. Burada $N$ toplam örnek sayısı, $N_c$ $c$ sınıfındaki örnek sayısı, $K=3$ sınıf sayısıdır. Böylece her sınıfın eğitimdeki toplam ağırlığı eşitlenmiştir.
+
+\subsection{Eşik Yöntemi}\label{sec:esik}
+
+Eşik yöntemi literatürdeki temel eşik yaklaşımlarını \cite{mednis2011} temsil etmektedir. Pencere içindeki dikey ivmenin ortalamadan en büyük mutlak sapması $a_{z,\max}$ bir eşiği aşarsa ``bozuk yol'' alarmı verilir:
+\begin{equation}
+\hat{y}=\begin{cases}\text{bozuk}, & a_{z,\max}\geq\tau\\ \text{bozuk değil}, & \text{aksi hâlde}\end{cases}
+\label{eq:esik}
+\end{equation}
+$\tau$ eğitim verisinde bozuk pencerelerin \%90'ını yakalayacak en yüksek değer olarak seçilir (Bölüm~\ref{sec:alarm}). Eşik yöntemi yalnızca ikili karar ürettiğinden, üç sınıflı makro-F1 karşılaştırmasına katılmamıştır.
+
+\subsection{Aşırı Öğrenme Makinesi (ELM)}\label{sec:elm}
+
+ELM, tek gizli katmanlı bir ileri beslemeli yapay sinir ağıdır \cite{huang2006elm}. Giriş ile gizli katman arasındaki ağırlıklar $\mathbf{W}$ ve eşik değerleri $\mathbf{b}$ standart normal dağılımdan rastgele atanır ve eğitim boyunca değiştirilmez. $L$ nöronlu gizli katmanın çıkışı sigmoid etkinleştirme fonksiyonuyla
+\begin{equation}
+\mathbf{H}=g(\mathbf{X}\mathbf{W}+\mathbf{b}),\qquad g(u)=\frac{1}{1+e^{-u}}
+\label{eq:elmH}
+\end{equation}
+olarak hesaplanır. Yalnızca gizli katman ile çıkış arasındaki ağırlıklar $\boldsymbol{\beta}$ öğrenilir. Bu çalışmada sayısal kararlılık ve sınıf dengesi için sırt düzenlileştirmeli ve örnek ağırlıklı çözüm kullanılmıştır:
+\begin{equation}
+\boldsymbol{\beta}=\left(\mathbf{H}^{\top}\mathbf{A}\mathbf{H}+\lambda\mathbf{I}\right)^{-1}\mathbf{H}^{\top}\mathbf{A}\mathbf{T}
+\label{eq:elmbeta}
+\end{equation}
+Burada $\mathbf{T}$ her sınıf için 1/0 kodlanmış hedef matrisi, $\mathbf{A}$ köşegeninde (\ref{eq:sinifagirlik}) ağırlıkları bulunan matris, $\lambda$ düzenlileştirme katsayısıdır. Tahmin, $\mathbf{H}\boldsymbol{\beta}$ çıkışlarından en büyüğünün sınıfıdır; bozuk sınıfına ait çıkış alarm skoru olarak kullanılmıştır. Çıkış ağırlıkları tek bir doğrusal sistem çözümüyle bulunduğundan eğitim çok hızlıdır. Kullanılan kod Ekler bölümünde (Kod~\ref{lst:elm}) verilmiştir.
+
+\subsection{Destek Vektör Makinesi (SVM)}\label{sec:svm}
+
+SVM, sınıflar arasında en geniş boşluğu (marjı) bırakan karar sınırını bulur \cite{cortes1995svm}. Sınıra en yakın eğitim örnekleri \emph{destek vektörleri} olarak adlandırılır ve sınırın konumunu yalnızca bu örnekler belirler. Doğrusal olarak ayrılamayan veride bazı örneklerin sınırın yanlış tarafında kalmasına $\xi_i$ gevşek değişkenleriyle izin verilir:
+\begin{equation}
+\min_{\mathbf{w},b,\boldsymbol{\xi}}\ \frac{1}{2}\|\mathbf{w}\|^2+C\sum_{i}\xi_i
+\quad\text{kısıt:}\quad y_i\left(\mathbf{w}^{\top}\phi(\mathbf{x}_i)+b\right)\geq1-\xi_i,\ \ \xi_i\geq0
+\label{eq:svm}
+\end{equation}
+$C$ hata cezası katsayısıdır: büyük $C$ eğitim hatalarına sert davranır ve sınırı eğitim verisine sıkı uydurur, küçük $C$ daha düzgün ve genel bir sınır üretir. Karar fonksiyonu
+\begin{equation}
+f(\mathbf{x})=\sum_i\alpha_iy_iK(\mathbf{x}_i,\mathbf{x})+b
+\label{eq:svmkarar}
+\end{equation}
+olup RBF çekirdeği
+\begin{equation}
+K(\mathbf{x},\mathbf{x}')=\exp\left(-\gamma\|\mathbf{x}-\mathbf{x}'\|^2\right)
+\label{eq:rbf}
+\end{equation}
+ile sınırın eğri olmasına izin verilmiştir. $\gamma$, scikit-learn'deki ``scale'' kuralıyla $1/(d\cdot\mathrm{Var}(\mathbf{X}))$ olarak alınmıştır ($d=27$). Üç sınıflı problem sınıf çiftleri için ayrı ikili sınıflandırıcılarla çözülmüş, bozuk sınıfına ait karar fonksiyonu değeri alarm skoru olarak kullanılmıştır.
+
+\subsection{Rastgele Orman (RF)}\label{sec:rf}
+
+RF, verinin farklı alt kümeleriyle eğitilen $T$ karar ağacının çoğunluk oyuyla karar verir \cite{breiman2001rf}. Ağaçlardaki her düğümde veriyi en iyi ayıran özellik ve eşik, Gini safsızlığını
+\begin{equation}
+G=1-\sum_{k}p_k^2
+\label{eq:gini}
+\end{equation}
+en çok azaltacak biçimde seçilir; $p_k$ düğümdeki örneklerin $k$ sınıfına ait olanlarının oranıdır. Bu çalışmada $T=300$ ağaç, yaprak başına en az 2 örnek ve dengeli sınıf ağırlıkları kullanılmıştır. RF'nin ayarları, Deney 1 ile karşılaştırılabilirliği korumak için sabit tutulmuştur. Ağaçların bozuk sınıfı için verdiği olasılıkların ortalaması alarm skoru olarak kullanılmıştır.
+
+\subsection{k En Yakın Komşu (KNN)}\label{sec:knn}
+
+KNN, yeni bir örneği eğitim kümesinde ona en çok benzeyen $k$ örneğe bakarak sınıflandırır \cite{cover1967knn}. Benzerlik Öklid uzaklığıyla ölçülür:
+\begin{equation}
+d(\mathbf{x},\mathbf{x}')=\sqrt{\sum_{j=1}^{27}\left(x_j-x'_j\right)^2}
+\label{eq:oklid}
+\end{equation}
+Bu çalışmada yakın komşuların oyu uzaktakilerden daha ağır sayılmıştır (ağırlık $1/d$). Bozuk sınıfının ağırlıklı oy payı alarm skoru olarak kullanılmıştır.
+
+\subsection{Özelliklerin Standartlaştırılması}\label{sec:olcek}
+
+Özellikler çok farklı ölçeklerdedir; örneğin ortalama hız 0--120 km/sa, ivmenin standart sapması ise yaklaşık 0--3 m/s$^2$ aralığındadır. KNN ve SVM uzaklık hesabına dayandığından, standartlaştırma yapılmazsa (\ref{eq:oklid}) ifadesinde hız farkı diğer özellikleri bastırır. ELM'de de gizli katman girdisi özelliklerin ağırlıklı toplamıdır. Bu nedenle bu üç yöntemde her özellik
+\begin{equation}
+z=\frac{x-\mu_{\text{eğitim}}}{\sigma_{\text{eğitim}}}
+\label{eq:zskor}
+\end{equation}
+biçiminde standartlaştırılmıştır. Ortalama ve standart sapma \emph{yalnızca eğitim verisinden} hesaplanmış, test verisine aynı dönüşüm uygulanmıştır; böylece test verisinden bilgi sızması önlenmiştir. RF eşik soruları sorduğundan ölçekten etkilenmez ve standartlaştırma uygulanmamıştır.
+
+\section{Değerlendirme Düzeni}\label{sec:degerlendirme}
+
+\subsection{Bir Aracı Dışarıda Bırakma Testi}\label{sec:lovo}
+
+Kitle kaynaklı bir sistemde model, eğitimde hiç görmediği araçlardan gelen veriyle çalışacaktır. Bu nedenle ana testte bir aracın bütün sürüşleri test için ayrılmış, model diğer iki araçla eğitilmiştir. Bu işlem üç araç için sırayla tekrarlanmış ve üç turun test tahminleri birleştirilerek ölçütler hesaplanmıştır. Aynı yolun örtüşen pencerelerinin hem eğitim hem testte bulunması da böylece önlenmiştir. Deney 1'de karşılaştırma amacıyla her sürüşün ayrı ayrı test için ayrıldığı beş turlu ``bir sürüşü dışarıda bırakma'' testi de uygulanmıştır. Bu testte araç 1'in sürüşlerinden biri test edilirken aynı aracın diğer sürüşleri eğitimde bulunur.
+
+\subsection{Izgara Araması ve İç Doğrulama}\label{sec:grid}
+
+SVM, KNN ve ELM'nin sonucu etkileyen ayarları (hiperparametreleri) vardır. Bu ayarlar \emph{ızgara araması} (grid search) ile seçilmiştir: her yöntem için önceden belirlenen aday değerlerin tamamı denenmiş ve en iyi sonucu veren değer seçilmiştir. Aday değerler Tablo~\ref{tab:grid}'te verilmiştir. ELM için iki nöron sayısı ile dört $\lambda$ değerinin tüm birleşimleri, yani sekiz aday denenmiştir.
+
+\begin{table}[!ht]
+\centering
+\caption{Izgara aramasında denenen aday değerler}\label{tab:grid}
+\begin{tabular}{lll}
+\toprule
+\textbf{Yöntem} & \textbf{Ayar} & \textbf{Aday değerler}\\
+\midrule
+SVM & Hata cezası $C$ & 1, 10, 100\\
+KNN & Komşu sayısı $k$ & 3, 5, 15, 31\\
+ELM & Nöron sayısı $L$ & 100, 300\\
+    & Düzenlileştirme $\lambda$ & 0,1; 1; 10; 100\\
+RF & -- & Sabit: $T=300$, yaprakta en az 2 örnek\\
+Eşik & $\tau$ & Aranmaz, \%90 kuralıyla hesaplanır\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Ayar seçiminde test aracının kullanılmaması için \emph{iç içe} bir düzen kurulmuştur (Algoritma~\ref{alg:icice}). Dış döngüde bir araç test için ayrılır. İç döngüde yalnızca kalan iki eğitim aracı kullanılır: her aday ayar için biri eğitim, diğeri doğrulama olacak şekilde iki iç tur yapılır ve iki doğrulama aracının tahminleri birleştirilerek üç sınıflı makro-F1 hesaplanır. Makro-F1'i en yüksek aday seçilir. Alarm eşiği de bu iç doğrulama skorları üzerinde belirlenir. Son olarak seçilen ayarla iki eğitim aracının tamamında model eğitilir ve test aracında yalnızca bir kez değerlendirilir. Böylece test aracı hiçbir seçim adımında kullanılmamıştır.
+
+\begin{algorithm}[!ht]
+\caption{İç içe araç bazlı ızgara araması ve değerlendirme}\label{alg:icice}
+\begin{algorithmic}[1]
+\For{her test aracı $a\in\{1,2,3\}$} \Comment{dış döngü}
+  \State $\mathcal{E}\gets$ diğer iki aracın pencereleri
+  \For{her aday ayar $\theta$} \Comment{ızgara araması}
+    \For{her doğrulama aracı $v\in\mathcal{E}$} \Comment{iç döngü}
+      \State Ölçeği $\mathcal{E}\setminus v$ ile hesapla, modeli $\mathcal{E}\setminus v$ ile eğit
+      \State $v$ için sınıf tahminlerini ve bozuk skorlarını kaydet
+    \EndFor
+    \State $F_1(\theta)\gets$ iç doğrulama tahminlerinin makro-F1 değeri
+  \EndFor
+  \State $\theta^*\gets\arg\max_\theta F_1(\theta)$
+  \State Alarm eşiği $\theta_m\gets$ $\theta^*$ için iç doğrulama skorlarında bozukların \%90'ını yakalayan değer
+  \State Ölçeği ve modeli $\mathcal{E}$'nin tamamıyla, $\theta^*$ ayarıyla eğit
+  \State $a$ aracında tahmin yap; skoru $\theta_m$ ile karşılaştırarak alarm üret
+\EndFor
+\State Üç turun test sonuçlarını birleştir ve ölçütleri hesapla
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Alarm Eşiği ve Ortak Çalışma Noktası}\label{sec:alarm}
+
+Yanlış alarmı azaltmanın en kolay yolu alarm eşiğini yükseltmektir; ancak bu durumda gerçek hasarlar da kaçırılır. Yöntemleri adil biçimde karşılaştırmak için hepsi aynı çalışma noktasına getirilmiştir: her yöntemin alarm eşiği, eğitim verisinde bozuk pencerelerin \%90'ını yakalayacak en yüksek değer olarak seçilmiştir. Eğitimdeki $n$ bozuk pencerenin skorları küçükten büyüğe $s_{(1)}\leq\dots\leq s_{(n)}$ biçiminde sıralandığında eşik
+\begin{equation}
+\theta_m=s_{(\lfloor0,1\,n\rfloor+1)}
+\label{eq:esiksecimi}
+\end{equation}
+olarak alınmıştır. Eşik yönteminde skor $a_{z,\max}$, makine öğrenmesi yöntemlerinde ise bozuk sınıfı skorudur. Makine öğrenmesi yöntemlerinde bu eşik iç doğrulama skorlarında, eşik yönteminde iki eğitim aracının verisinde belirlenmiştir. Bir pencere, bozuk skoru $\theta_m$'den büyük veya ona eşitse alarm alır. Eşik eğitim verisinde ayarlandığından test aracındaki yakalama oranı tam olarak 0,90 çıkmaz; bu sapmanın kendisi de araçlar arası farkın bir göstergesidir. Bu kural, TÜBİTAK önerisinde karar katmanı için tanımlanan \%90 yakalama düzeyiyle de uyumludur.
+
+\subsection{Başarım Ölçütleri}\label{sec:olcutler}
+
+Ölçütler pencere düzeyinde ve ``bozuk yol alarmı'' için hesaplanmıştır. Normal ve kasis pencereleri ``bozuk değil'' sayılmıştır. TP doğru alarm, FP yanlış alarm, FN kaçırılan bozuk pencere, TN doğru sessizlik sayısıdır. Kullanılan ölçütler \cite{sokolova2009}:
+\begin{align}
+R&=\frac{TP}{TP+FN}, & \mathrm{FAR}&=\frac{FP}{FP+TN}, & \mathrm{FDR}&=\frac{FP}{TP+FP},\label{eq:olcut1}\\
+P&=\frac{TP}{TP+FP}, & F_1&=\frac{2PR}{P+R}, & \text{makro-}F_1&=\frac{1}{K}\sum_{c=1}^{K}F_{1,c}.\label{eq:olcut2}
+\end{align}
+
+\begin{itemize}
+\item \textbf{Yakalama oranı ($R$):} Gerçek bozuk pencerelerin ne kadarının yakalandığını gösterir.
+\item \textbf{Yanlış alarm oranı (FAR):} Bozuk olmayan pencerelerin ne kadarına yanlışlıkla alarm verildiğini gösterir. Projenin amacı doğrultusunda \emph{ana ölçüttür}.
+\item \textbf{Yanlış keşif oranı (FDR):} Verilen alarmların ne kadarının boşa gittiğini, yani saha ekiplerinin boşuna yapacağı ziyaretlerin payını gösterir.
+\item \textbf{İkili $F_1$:} Önerideki H4a hipotezinde öngörüldüğü gibi, beş yöntemin ``bozuk / bozuk değil'' ayrımındaki dengeli başarımıdır.
+\item \textbf{Makro-$F_1$:} Üç sınıfın $F_1$ değerlerinin düz ortalamasıdır. Sınıflar dengesiz olduğundan doğruluk (accuracy) yerine kullanılmıştır; yalnızca üç sınıflı karar veren dört makine öğrenmesi yöntemi arasında karşılaştırılmıştır.
+\item \textbf{Kasis alarm oranı:} Kasis pencerelerinin ne kadarına yanlışlıkla bozuk yol alarmı verildiğidir.
+\end{itemize}
+
+\subsection{İstatistiksel Analiz}\label{sec:istatistik}
+
+\textbf{Güven aralıkları.} Ardışık pencereler \%50 örtüştüğü ve aynı yol kesimine ait olduğu için birbirinden bağımsız değildir. Bu nedenle \%95 güven aralıkları blok bootstrap yöntemiyle hesaplanmıştır \cite{kunsch1989,efron1993}: her sürüş ardışık 50 pencerelik (yaklaşık 33 saniyelik) bloklara bölünmüş, bloklar 1000 kez yerine koyarak yeniden örneklenmiş ve ölçütün 2,5. ve 97,5. yüzdelikleri alınmıştır.
+
+\textbf{McNemar testi.} İki yöntemin aynı test pencerelerindeki doğru ve yanlış kararları McNemar testiyle karşılaştırılmıştır \cite{mcnemar1947}. Her pencere için alarm kararının doğru olup olmadığı belirlenmiş; $n_{01}$ birinci yöntemin doğru, ikincisinin yanlış karar verdiği, $n_{10}$ ise tersinin olduğu pencere sayısıdır. Sıfır hipotezi altında $n_{01}\sim\mathrm{Binom}(n_{01}+n_{10};\,0,5)$ olduğundan kesin iki yönlü binom testi kullanılmıştır. Karşılaştırmalar iki aile hâlinde yapılmıştır: dört makine öğrenmesi yöntemi ile eşik (4 test) ve makine öğrenmesi yöntemlerinin kendi arasında (6 test). Her ailede Holm düzeltmesi uygulanmıştır \cite{aickin1996holm}. Pencereler bağımsız olmadığından McNemar $p$ değerleri iyimser kabul edilmeli ve sınır değerlere yakın sonuçlar temkinli yorumlanmalıdır.
+
+% ##################################################################### 12uygulama.tex
+% =====================================================================
+\chapter{PVS VERİ SETİ ÜZERİNDE KATMAN 1 UYGULAMASI}\label{bol:uygulama}
+% =====================================================================
+
+Bu bölümde Bölüm~\ref{bol:yontem}'de anlatılan yöntemlerin PVS veri seti üzerinde nasıl uygulandığı açıklanmaktadır. Önce deney planı ve veri setinin incelenmesi, ardından iki deneyin ve sağlamlık sınamalarının kurulumu, son olarak yazılımın yapısı verilmektedir.
+
+\section{Deney Planı}\label{sec:deneyplani}
+
+Çalışma iki deney ve iki sağlamlık sınamasından oluşmaktadır (Tablo~\ref{tab:deneyplani}). Deney 1'de yaklaşımın uygulanabilirliği en basit karşılaştırmayla, eşik yöntemi ile RF arasında sınanmıştır. Danışman görüşmesinde bu sonuçların değerlendirilmesinin ardından Deney 2'de dört makine öğrenmesi yönteminin tamamı aynı protokolle eşik yöntemiyle karşılaştırılmıştır. Sağlamlık sınamaları, ana sonucun veri setindeki iki olası yanıltıcı etkiden kaynaklanıp kaynaklanmadığını kontrol etmek için yapılmıştır.
+
+\begin{table}[!ht]
+\centering
+\caption{Deney planı}\label{tab:deneyplani}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{L{2.6cm}L{2.4cm}L{2.3cm}Y}
+\toprule
+\textbf{Deney} & \textbf{Yöntemler} & \textbf{Pencere} & \textbf{Amaç}\\
+\midrule
+Deney 1 & Eşik, RF & 5.343 & Yaklaşımın uygulanabilirliği; araç bazlı ve sürüş bazlı testin karşılaştırılması\\
+Deney 2 (ana) & Eşik, ELM, SVM, RF, KNN & 5.343 & Beş yöntemin aynı protokolle karşılaştırılması\\
+Sınama 1: durma & Beş yöntem & 4.717 & Aracın durduğu pencerelerin sonucu etkileyip etkilemediği\\
+Sınama 2: yüzey & Beş yöntem & 5.020 & Yöntemlerin bozukluğu mu yoksa zemin türünü mü öğrendiği\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Veri Setinin İncelenmesi}\label{sec:veriinceleme}
+
+Beş sürüşten Bölüm~\ref{sec:onisleme}'teki kurallarla toplam 5.343 pencere elde edilmiştir. Sürüş ve sınıf bazında pencere sayıları Tablo~\ref{tab:pencere}'de verilmiştir. Normal pencereler toplamın \%74,9'unu, bozuk pencereler \%21,5'ini, kasis pencereleri ise yalnızca \%3,5'ini oluşturmaktadır. Bu dengesizlik, doğruluk yerine sınıf bazlı ölçütlerin kullanılmasının ve sınıf ağırlıklarının gerekçesidir.
+
+\begin{table}[!ht]
+\centering
+\caption{Sürüş, araç ve sınıf bazında pencere sayıları}\label{tab:pencere}
+\begin{tabular}{llrrrr}
+\toprule
+\textbf{Araç} & \textbf{Sürüş} & \textbf{Normal} & \textbf{Bozuk} & \textbf{Kasis} & \textbf{Toplam}\\
+\midrule
+\multirow{3}{*}{Araç 1} & PVS 1 & 857 & 261 & 52 & 1.170\\
+ & PVS 2 & 843 & 441 & 31 & 1.315\\
+ & PVS 3 & 775 & 103 & 10 & 888\\
+Araç 2 & PVS 4 & 772 & 195 & 49 & 1.016\\
+Araç 3 & PVS 7 & 756 & 151 & 47 & 954\\
+\midrule
+\multicolumn{2}{l}{\textbf{Toplam}} & \textbf{4.003} & \textbf{1.151} & \textbf{189} & \textbf{5.343}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Sınıflar ile yüzey türü arasındaki ilişki.} Pencerelerin yüzey türüne göre dağılımı incelendiğinde önemli bir karışıklık görülmüştür (Tablo~\ref{tab:yuzeydagilim}): bozuk pencerelerin tamamı parke veya toprak yoldadır, normal pencerelerin ise \%98,4'ü asfalt yoldadır. Ayrıca normal pencerelerin medyan hızı 67,6 km/sa iken bozuk pencerelerde 16,1 km/sa, kasis pencerelerinde 15,3 km/sa'tir. Bu durumda bir sınıflandırıcı ``bozuk yol'' yerine ``asfalt olmayan ve yavaş geçilen yol'' kavramını öğrenerek de yüksek başarı elde edebilir. Bu olasılık Bölüm~\ref{sec:saglamlik}'te yüzey sınamasıyla ayrıca incelenmiştir.
+
+\begin{table}[!ht]
+\centering
+\caption{Sınıfların yüzey türüne göre dağılımı (pencere sayısı)}\label{tab:yuzeydagilim}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Sınıf} & \textbf{Asfalt} & \textbf{Parke} & \textbf{Toprak} & \textbf{Medyan hız (km/sa)}\\
+\midrule
+Normal & 3.939 & 50 & 14 & 67,6\\
+Bozuk & 0 & 588 & 563 & 16,1\\
+Kasis & 64 & 125 & 0 & 15,3\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Araçlar arasındaki fark.} Eşik yönteminin kullandığı $a_{z,\max}$ özelliğinin araç ve sınıf bazında dağılımı Şekil~\ref{fig:kutu}'de gösterilmiştir. Her üç araçta da bozuk ve kasis pencereleri normal pencerelerden belirgin biçimde yüksek değer almakla birlikte, değer düzeyi araçtan araca değişmektedir. Araç 2'de üç sınıfın değerleri de diğer araçlardan düşüktür; aynı tür yol bu araçta sensöre daha az sarsıntı olarak ulaşmaktadır. Araç 3'te ise değerler en yüksektir. Bu raporda araç 2, daha düşük titreşim genliği nedeniyle ``düşük titreşimli araç'' olarak anılmaktadır. Aracın modeli ve süspansiyon özellikleri bu çalışmada ayrıca incelenmediğinden, farkın kaynağı yalnızca süspansiyona bağlanmamalıdır; araç değiştiğinde sürücü ve güzergâh koşulları da değişebilmektedir. Bu gözlem, tüm araçlar için tek bir sabit eşik kullanmanın zorluğunu doğrudan göstermektedir.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{kutu_amax.pdf}
+\caption{Dikey ivmedeki en büyük sapmanın ($a_{z,\max}$) araç ve sınıf bazında dağılımı (kutular çeyrekler arası aralığı, çizgiler medyanı gösterir; aykırı değerler gösterilmemiştir)}\label{fig:kutu}
+\end{figure}
+
+\section{Deney 1: Eşik Yöntemi ve Rastgele Orman}\label{sec:deney1}
+
+Deney 1'de eşik yöntemi (Bölüm~\ref{sec:esik}) ile RF (Bölüm~\ref{sec:rf}) karşılaştırılmıştır. RF'nin alarm eşiği, eğitim sürüşleri ya da araçları içinde yapılan iç doğrulama skorlarında \%90 kuralıyla belirlenmiştir. Deney iki test düzeniyle yürütülmüştür:
+\begin{itemize}
+\item \textbf{Sürüş bazlı test (5 tur):} Her sürüş sırayla test için ayrılmıştır. Araç 1'in bir sürüşü test edilirken aynı aracın diğer iki sürüşü eğitimde bulunur.
+\item \textbf{Araç bazlı test (3 tur):} Bölüm~\ref{sec:lovo}'deki gibi bir aracın bütün sürüşleri birlikte test için ayrılmıştır.
+\end{itemize}
+İki düzen arasındaki fark, modelin eğitimde gördüğü bir aracın verisinde ne kadar iyimser sonuç verdiğini göstermektedir. Ayrıca RF tüm veriyle bir kez eğitilerek özelliklerin önem değerleri incelenmiştir.
+
+\section{Deney 2: Beş Yöntemin Karşılaştırılması}\label{sec:deney2}
+
+Deney 2'de beş yöntem, araç bazlı test düzeninde ve Algoritma~\ref{alg:icice}'deki iç içe ızgara aramasıyla değerlendirilmiştir. Veri, pencereler, 27 özellik, \%90 yakalama kuralı ve test düzeni Deney 1 ile aynı tutulmuş; yalnızca ELM, SVM ve KNN eklenmiş, bu üç yöntem için özellik standartlaştırması ve ayar seçimi uygulanmıştır. Her test turunda iç doğrulamayla seçilen ayarlar Tablo~\ref{tab:secilen}'te verilmiştir.
+
+\begin{table}[!ht]
+\centering
+\caption{Her test turunda iç doğrulamayla seçilen ayarlar (parantez içinde iç doğrulama makro-F1 değeri)}\label{tab:secilen}
+\small
+\begin{tabular}{llllll}
+\toprule
+\textbf{Test aracı} & \textbf{Eşik} & \textbf{ELM} & \textbf{SVM} & \textbf{RF} & \textbf{KNN}\\
+\midrule
+Araç 1 & $\tau=1,97$ & $L=100$, $\lambda=100$ (0,90) & $C=10$ (0,84) & sabit & $k=15$ (0,83) \\
+Araç 2 & $\tau=2,58$ & $L=300$, $\lambda=10$ (0,89) & $C=1$ (0,90) & sabit & $k=5$ (0,87) \\
+Araç 3 & $\tau=2,18$ & $L=300$, $\lambda=100$ (0,87) & $C=100$ (0,84) & sabit & $k=5$ (0,88) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Seçilen ayarların turdan tura değişmesi beklenen bir durumdur: her turda eğitim için farklı iki araç kullanıldığından modelin gördüğü veri, dolayısıyla en iyi ayar da değişmektedir. Bu etki en açık biçimde eşik yönteminde görülmektedir. Araç 2 test edilirken eşik, yüksek titreşimli araç 1 ve araç 3 ile ayarlandığından en yüksek değeri ($\tau=2,58$) almıştır; diğer turlarda eğitimde araç 2'nin de bulunması eşiği aşağı çekmiştir. Bu durumun sonuçlara etkisi Bölüm~\ref{sec:aracbazli}'te tartışılmaktadır.
+
+\section{Sağlamlık Sınamaları}\label{sec:saglamlik}
+
+\textbf{Sınama 1: Durma pencereleri.} Araç trafik ışığında beklerken de kayıt alınmaktadır. Bu pencereler neredeyse hiç sarsıntı içermez ve normal olarak etiketlidir; sınıflandırıcının işini kolaylaştırarak başarımı yapay biçimde yükseltebilir. Bu nedenle ortalama hızı 3 km/sa'in altında olan 626 pencere çıkarılarak Deney 2 tekrarlanmıştır (4.717 pencere).
+
+\textbf{Sınama 2: Yüzey sabit.} Tablo~\ref{tab:yuzeydagilim}'teki karışıklık nedeniyle yöntemlerin yol bozukluğunu değil zemin türünü öğrenmiş olma olasılığı sınanmıştır. Bu amaçla yalnızca parke ve toprak yollar alınmış ve bu zeminlerde ``orta'' ile ``bozuk'' kalite ayrılmaya çalışılmıştır. Böylece iki sınıf da aynı zemin türlerinde bulunduğundan zemin farkı bir ipucu olmaktan çıkarılmıştır. Pencerenin en az \%80'i parke veya toprak ve en az \%80'i aynı kalite etiketine sahip olmalıdır. Bu kurallarla 3.868 orta ve 1.152 bozuk olmak üzere 5.020 pencere elde edilmiştir. Bu sınamada sınıf sayısı iki olduğundan makro-F1 iki sınıf üzerinden hesaplanmıştır. Diğer tüm adımlar Deney 2 ile aynıdır.
+
+\section{Yazılımın Yapısı ve Yeniden Üretilebilirlik}\label{sec:yazilimyapi}
+
+Yazılım iki Python dosyasından oluşmaktadır. \texttt{deney1.py} veri okuma, hız hesabı, filtreleme, pencereleme, 27 özelliğin çıkarımı, \%90 eşik seçimi ve ölçüt hesaplarını içerir ve Deney 1'i çalıştırır. \texttt{deney2.py} bu fonksiyonları kullanarak üç bölümden oluşur: pencerelerin hazırlanması, yöntemlerin tanımı (ELM sınıfı, aday ayarlar ve standartlaştırma) ve iç içe test döngüsü. Deneyler şu komutlarla çalıştırılmaktadır:
+
+\begin{lstlisting}[language=bash,numbers=none,frame=single]
+python deney1.py data sonuc_arac arac      # Deney 1, araç bazlı test
+python deney1.py data sonuc_surus surus    # Deney 1, sürüş bazlı test
+python deney2.py data sonuc2               # Deney 2, ana deney
+python deney2.py data sonuc2_durma --durma # Sınama 1
+python deney2.py data sonuc2_yuzey --yuzey # Sınama 2
+\end{lstlisting}
+
+Her çalıştırma pencere tablosunu (\texttt{pencereler.csv}) ve tur bazındaki tüm sonuçları, seçilen ayarları ve karışıklık matrislerini içeren bir sonuç dosyası (\texttt{sonuclar.json}) üretmekte ve ekrana özet tablo yazdırmaktadır. Tüm rastgelelik kaynakları (ELM ağırlıkları ve RF ağaçları) sabit tohumla (42) başlatıldığından sonuçlar her çalıştırmada aynıdır. Deney 2'nin tamamı sıradan bir dizüstü bilgisayarda yaklaşık 20--30 saniyede tamamlanmaktadır. Sonuçlar, kodun hazırlandığı ortamdan bağımsız olarak öğrencinin kendi bilgisayarında da çalıştırılmış ve aynı değerler elde edilmiştir.
+
+% ##################################################################### 14bulgu_tartisma.tex
+% =====================================================================
+\chapter{BULGULAR VE TARTIŞMA}\label{bol:bulgular}
+% =====================================================================
+
+Bu bölümde Deney 1 ve Deney 2'nin sonuçları, araçlar arası genelleme, sınıf bazında hatalar ve sağlamlık sınamaları sunulmakta, bulgular projenin hipotezleri açısından değerlendirilmekte ve çalışmanın sınırlılıkları tartışılmaktadır. Aksi belirtilmedikçe sonuçlar araç bazlı testin üç turunun birleştirilmiş test tahminlerinden hesaplanmıştır.
+
+\section{Deney 1 Bulguları}\label{sec:bulgu1}
+
+Deney 1'in sonuçları Tablo~\ref{tab:deney1}'de verilmiştir. Her iki test düzeninde de RF, eşik yöntemine göre çok daha az yanlış alarm üretmiştir. Araç bazlı testte eşik yöntemi bozuk olmayan pencerelerin \%21,9'una yanlış alarm verirken RF'de bu oran \%1,6'dır.
+
+\begin{table}[!ht]
+\centering
+\caption{Deney 1 sonuçları: sürüş bazlı ve araç bazlı test}\label{tab:deney1}
+\small
+\begin{tabular}{lcccccccc}
+\toprule
+& \multicolumn{4}{c}{\textbf{Sürüş bazlı test (5 tur)}} & \multicolumn{4}{c}{\textbf{Araç bazlı test (3 tur)}}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+\textbf{Yöntem} & $R$ & FAR & FP & makro-$F_1$ & $R$ & FAR & FP & makro-$F_1$\\
+\midrule
+Eşik & 0,871 & 0,187 & 784 & -- & 0,878 & 0,219 & 917 & -- \\
+RF & 0,894 & 0,008 & 34 & 0,896 & 0,933 & 0,016 & 65 & 0,891 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+İki test düzeni karşılaştırıldığında, sürüş bazlı testte RF'nin yanlış alarm sayısının 34, araç bazlı testte ise 65 olduğu görülmektedir. Sürüş bazlı testte test edilen sürüşün aracı çoğu turda eğitimde de bulunduğundan model o aracın titreşim düzeyini önceden öğrenmiş olur. Araç bazlı test, eğitimde hiç görülmemiş araçlarla karşılaşılacak gerçek kitle kaynaklı kullanıma daha yakındır ve bu nedenle Deney 2'de ana test düzeni olarak kullanılmıştır. Bu fark, sınıflandırıcı başarımının aynı aracın verisiyle ölçülmesinin iyimser sonuç verdiğini göstermektedir.
+
+RF'nin en önemli bulduğu sekiz özellik Tablo~\ref{tab:onem}'de verilmiştir. İlk iki sırada $x$ ekseni açısal hızının standart sapması ve tepe-tepe genliği, ardından yatay ivme eksenlerine ($x$, $y$) ait özellikler gelmektedir. Eşik yönteminin kullandığı dikey ivme özelliği ilk sekiz arasında yer almamaktadır. Bu sonuç, bozuk yolun aracı yalnızca dikey yönde değil, yanal ve dönme hareketleriyle de etkilediğini ve tek bir dikey ivme özelliğine dayanan eşik yönteminin bu bilgiyi kullanamadığını göstermektedir. Önem değerleri tüm veriyle eğitilmiş modelden hesaplandığından yalnızca betimleyici olarak yorumlanmalıdır.
+
+\begin{table}[!ht]
+\centering
+\caption{RF'ye göre en önemli sekiz özellik (Gini önem değeri)}\label{tab:onem}
+\begin{tabular}{clc}
+\toprule
+\textbf{Sıra} & \textbf{Özellik} & \textbf{Önem}\\
+\midrule
+1 & \texttt{gyr\_x\_std} & 0,133 \\
+2 & \texttt{gyr\_x\_ptp} & 0,123 \\
+3 & \texttt{acc\_y\_ptp} & 0,079 \\
+4 & \texttt{acc\_x\_std} & 0,079 \\
+5 & \texttt{acc\_x\_rms} & 0,073 \\
+6 & \texttt{acc\_y\_maxabs} & 0,057 \\
+7 & \texttt{acc\_y\_rms} & 0,053 \\
+8 & \texttt{acc\_y\_std} & 0,046 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Deney 2: Beş Yöntemin Karşılaştırılması}\label{sec:bulgu2}
+
+Deney 2'nin ana sonuçları Tablo~\ref{tab:anasonuc}'te ve Şekil~\ref{fig:anasonuc}'de verilmiştir.
+
+\begin{table}[!ht]
+\centering
+\caption{Deney 2 ana sonuçları (araç bazlı test, 5.343 pencere; köşeli parantez içinde FAR için \%95 blok bootstrap güven aralığı)}\label{tab:anasonuc}
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{lrrrrcl ccc c}
+\toprule
+\textbf{Yöntem} & TP & FP & FN & TN & $R$ & FAR [\%95 GA] & FDR & İkili $F_1$ & Makro-$F_1$ & Kasis alarmı\\
+\midrule
+Eşik & 1011 & 917 & 140 & 3275 & 0,878 & 0,219 \scriptsize[0,175; 0,263] & 0,476 & 0,657 & -- & \%83 \\
+ELM & 991 & 64 & 160 & 4128 & 0,861 & 0,015 \scriptsize[0,009; 0,023] & 0,061 & 0,898 & 0,861 & \%9 \\
+SVM & 1065 & 75 & 86 & 4117 & 0,925 & 0,018 \scriptsize[0,009; 0,029] & 0,066 & 0,930 & 0,875 & \%22 \\
+RF & 1074 & 65 & 77 & 4127 & 0,933 & 0,016 \scriptsize[0,008; 0,024] & 0,057 & 0,938 & 0,891 & \%22 \\
+KNN & 1028 & 43 & 123 & 4149 & 0,893 & 0,010 \scriptsize[0,005; 0,018] & 0,040 & 0,925 & 0,878 & \%16 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{ana_sonuc.pdf}
+\caption{Deney 2'de yanlış alarm sayısı (a) ve yanlış alarm oranı ile \%95 güven aralığı (b); (b)'de dikey eksen logaritmiktir}\label{fig:anasonuc}
+\end{figure}
+
+\textbf{Makine öğrenmesi ile eşik yöntemi.} Bozuk pencerelerin yaklaşık \%90'ının yakalandığı ortak çalışma noktasında eşik yöntemi 917 yanlış alarm üretirken makine öğrenmesi yöntemleri 43 ile 75 arasında yanlış alarm üretmiştir. Bu, eşik yöntemine göre ELM'de \%93,0, SVM'de \%91,8, RF'de \%92,9 ve KNN'de \%95,3 azalma demektir. Eşik yönteminin verdiği alarmların neredeyse yarısı (\%47,6) boşa giderken, makine öğrenmesi yöntemlerinde bu oran \%4,0 ile \%6,6 arasındadır. Yanlış alarm oranlarının güven aralıkları eşik yöntemiyle hiç örtüşmemektedir ve McNemar testinde dört yöntemin de eşikten farkı Holm düzeltmesinden sonra $p<10^{-100}$ düzeyinde anlamlıdır (Tablo~\ref{tab:mcnemar}). Dolayısıyla eşik yöntemine göre elde edilen iyileşme, RF'ye özgü değildir ve dört farklı öğrenme yaklaşımında tutarlı biçimde görülmektedir.
+
+\textbf{Makine öğrenmesi yöntemlerinin kendi aralarında karşılaştırılması.} Yöntemler farklı ölçütlerde öne çıkmaktadır: RF en yüksek yakalama oranını (0,933), ikili $F_1$'i (0,938) ve makro-$F_1$'i (0,891), KNN en düşük yanlış alarm oranını (0,010), ELM ise en düşük kasis alarm oranını (\%9) vermiştir. Ancak bu farkların istatistiksel olarak anlamlı olup olmadığı ayrıca sınanmalıdır. McNemar testi sonuçları (Tablo~\ref{tab:mcnemar}) iki grup ortaya koymaktadır:
+\begin{itemize}
+\item SVM, RF ve KNN arasındaki farklar ana deneyde anlamlı değildir (Holm düzeltmeli $p=0,175$--$0,736$). Bu üç yöntemin yanlış alarm oranlarının güven aralıkları da büyük ölçüde örtüşmektedir.
+\item ELM, bu üç yöntemin her birinden anlamlı biçimde daha fazla hatalı alarm kararı vermiştir ($p<10^{-5}$). ELM'nin yanlış alarm oranı düşük olmakla birlikte yakalama oranı en düşük yöntemdir (0,861); hatalarının çoğu bozuk pencerelerin kasis olarak sınıflandırılmasından kaynaklanmaktadır (Bölüm~\ref{sec:sinifhata}).
+\end{itemize}
+
+\begin{table}[!ht]
+\centering
+\caption{McNemar testi sonuçları ($n_{01}$: ilk yöntemin doğru, ikincisinin yanlış karar verdiği pencere sayısı; $p$ değerleri her ailede Holm düzeltmelidir)}\label{tab:mcnemar}
+\small
+\begin{tabular}{lrrcc}
+\toprule
+\textbf{Karşılaştırma} & $n_{01}$ & $n_{10}$ & \textbf{$p$ (ana deney)} & \textbf{$p$ (durma çıkarılmış)}\\
+\midrule
+ELM -- Eşik & 947 & 114 & $<10^{-100}$ & $<10^{-100}$ \\
+SVM -- Eşik & 963 & 67 & $<10^{-100}$ & $<10^{-100}$ \\
+RF -- Eşik & 963 & 48 & $<10^{-100}$ & $<10^{-100}$ \\
+KNN -- Eşik & 972 & 81 & $<10^{-100}$ & $<10^{-100}$ \\
+ELM -- SVM & 52 & 115 & $6,1\times10^{-6}$ & 0,015 \\
+ELM -- RF & 51 & 133 & $7,6\times10^{-9}$ & $1,6\times10^{-8}$ \\
+ELM -- KNN & 45 & 103 & $8,4\times10^{-6}$ & $4,1\times10^{-5}$ \\
+SVM -- RF & 53 & 72 & 0,214 & 0,005 \\
+SVM -- KNN & 73 & 68 & 0,736 & 0,232 \\
+RF -- KNN & 86 & 62 & 0,175 & 0,106 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Durma pencerelerinin çıkarıldığı sınamada SVM ile RF arasındaki fark da anlamlı hâle gelmiştir ($p=0,005$; RF lehine). Bu nedenle ``SVM, RF ve KNN eşdeğerdir'' sonucu kesin değil, mevcut veriyle ayırt edilemedikleri biçiminde okunmalıdır. Pencereler arasındaki bağımlılık nedeniyle $p$ değerlerinin iyimser olabileceği de göz önünde bulundurulduğunda, yöntemler arasındaki küçük farkların daha fazla araç ve sürüşle yeniden sınanması gerekmektedir.
+
+\section{Araçlar Arası Genelleme}\label{sec:aracbazli}
+
+Her test aracındaki yakalama ve yanlış alarm oranları Tablo~\ref{tab:aracbazli}'te ve Şekil~\ref{fig:aracbazli}'de verilmiştir.
+
+\begin{table}[!ht]
+\centering
+\caption{Test aracı bazında yakalama oranı / yanlış alarm oranı (parantez içinde test pencere sayısı)}\label{tab:aracbazli}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Test aracı} & \textbf{Eşik} & \textbf{ELM} & \textbf{SVM} & \textbf{RF} & \textbf{KNN}\\
+\midrule
+Araç 1 (3373) & 0,96 / 0,197 & 0,91 / 0,017 & 0,96 / 0,017 & 0,98 / 0,016 & 0,92 / 0,007 \\
+Araç 2 (1016) & 0,52 / 0,049 & 0,61 / 0,006 & 0,75 / 0,009 & 0,81 / 0,016 & 0,76 / 0,011 \\
+Araç 3 (954) & 0,93 / 0,461 & 0,91 / 0,019 & 0,95 / 0,031 & 0,84 / 0,015 & 0,92 / 0,020 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{arac_bazli.pdf}
+\caption{Test aracı bazında yakalama oranı (a) ve yanlış alarm oranı (b); (a)'daki kesikli çizgi 0,90 hedefini gösterir}\label{fig:aracbazli}
+\end{figure}
+
+\textbf{Düşük titreşimli araçta yakalama düşüşü.} Araç 2 test edildiğinde bütün yöntemlerin yakalama oranı belirgin biçimde düşmüştür. Eşik yöntemi bu araçta bozuk pencerelerin yalnızca \%52'sini yakalayabilmiş, en iyi sonuç RF ile \%81 olarak elde edilmiştir. Bunun nedeni Şekil~\ref{fig:kutu}'de görülen titreşim farkıdır: yüksek titreşimli iki araçla öğrenilen karar sınırı, araç 2'nin bozuk yollarda ürettiği daha düşük genlikli sarsıntıları ``normal'' tarafında bırakmaktadır.
+
+\textbf{Sabit eşiğin iki yönlü hatası.} Eşik yöntemi araçlar arası farka en duyarlı yöntemdir ve hatası araca göre yön değiştirmektedir. Araç 2 test edilirken eşik yüksek titreşimli araçlarla ayarlandığından yüksek kalmış ($\tau=2,58$) ve bozuk pencerelerin yarısı kaçırılmıştır. Araç 3 test edilirken ise eşik düşük titreşimli araç 2'nin de bulunduğu eğitim verisiyle ayarlandığından daha düşük kalmış ($\tau=2,18$) ve en yüksek titreşimli araç olan araç 3'te bozuk olmayan pencerelerin \%46,1'ine yanlış alarm verilmiştir. Makine öğrenmesi yöntemlerinin yanlış alarm oranı ise her üç araçta da en fazla \%3,1 olmuştur. Bu sonuç, kitle kaynaklı bir sistemde araçtan araca değişen titreşim düzeyinin tek bir sabit eşikle karşılanamayacağını açıkça göstermektedir.
+
+\section{Sınıf Bazında Hatalar ve Kasis}\label{sec:sinifhata}
+
+Dört makine öğrenmesi yönteminin üç sınıflı karışıklık matrisleri Şekil~\ref{fig:karisiklik}'te verilmiştir. Normal pencereler dört yöntemde de \%98'in üzerinde doğru sınıflandırılmıştır. Hataların büyük kısmı bozuk ile kasis sınıfları arasındadır.
+
+\begin{figure}[!ht]
+\centering
+\subfloat[ELM]{\includegraphics[width=.43\textwidth]{karisiklik_ELM.pdf}}\hfill
+\subfloat[SVM]{\includegraphics[width=.43\textwidth]{karisiklik_SVM.pdf}}\\
+\subfloat[RF]{\includegraphics[width=.43\textwidth]{karisiklik_RF.pdf}}\hfill
+\subfloat[KNN]{\includegraphics[width=.43\textwidth]{karisiklik_KNN.pdf}}
+\caption{Deney 2'de makine öğrenmesi yöntemlerinin karışıklık matrisleri (satırlar gerçek, sütunlar tahmin edilen sınıf; parantez içinde satır yüzdesi)}\label{fig:karisiklik}
+\end{figure}
+
+Kasis pencerelerinin RF'de \%32'si, KNN'de \%29'u, SVM'de \%22'si bozuk olarak sınıflandırılmıştır. ELM ise kasisleri en iyi ayıran yöntemdir (\%86 doğru), ancak bunu bozuk pencerelerin \%10'unu kasis olarak sınıflandırma pahasına yapmaktadır. Bu durum ELM'nin karar sınırını kasis lehine kaydırdığını ve düşük yakalama oranının nedenini açıklamaktadır.
+
+Kasis alarm oranı açısından bakıldığında (Tablo~\ref{tab:anasonuc}), eşik yöntemi kasislerin \%83'üne bozuk yol alarmı vermektedir. Eşik yöntemi kasisi bozuk yoldan ayıramadığından bu sonuç beklenen bir durumdur. Makine öğrenmesi yöntemleri bu oranı \%9--22'ye indirmiştir; ancak kasis kaynaklı yanlış alarmlar sıfırlanmamıştır. Kasis pencereleri toplamın yalnızca \%3,5'ini oluşturduğundan bu sınıfın öğrenilmesi zordur; benzer bir zorluk Wu vd. \cite{wu2020} çalışmasında da bildirilmiştir. Kalan kasis alarmları, karar katmanında OpenStreetMap'teki kasis bilgisiyle giderilmesi hedeflenen hatalardır.
+
+\section{Sağlamlık Sınamaları}\label{sec:bulgusaglamlik}
+
+\textbf{Sınama 1: Durma pencereleri.} Aracın durduğu 626 pencere çıkarıldığında elde edilen sonuçlar Tablo~\ref{tab:durma}'da verilmiştir. Makine öğrenmesi yöntemlerinin yanlış alarm sayıları (45--78) ve eşik yöntemine göre üstünlükleri korunmuştur. Eşik yönteminin yanlış alarm oranı \%21,9'dan \%25,5'e yükselmiştir; çünkü kolayca ``alarm yok'' denen durma pencereleri paydadan çıkmıştır. Dolayısıyla ana sonuç, durma pencerelerinin kolaylaştırıcı etkisinden kaynaklanmamaktadır.
+
+\begin{table}[!ht]
+\centering
+\caption{Sınama 1: Durma pencereleri çıkarılmış sonuçlar (4.717 pencere)}\label{tab:durma}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Yöntem} & $R$ & FAR & FP & Makro-$F_1$ & Kasis alarmı\\
+\midrule
+Eşik & 0,878 & 0,255 & 911 & -- & \%83 \\
+ELM & 0,871 & 0,018 & 64 & 0,858 & \%11 \\
+SVM & 0,917 & 0,022 & 78 & 0,865 & \%23 \\
+RF & 0,931 & 0,016 & 56 & 0,892 & \%23 \\
+KNN & 0,901 & 0,013 & 45 & 0,877 & \%16 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Sınama 2: Yüzey sabit.} Yalnızca parke ve toprak yollarda orta ile bozuk kalitenin ayrıldığı sınamanın sonuçları Tablo~\ref{tab:yuzey}'de ve Şekil~\ref{fig:yuzey}'te verilmiştir. Bu sınamada problem belirgin biçimde zorlaşmıştır. En iyi yöntem olan RF bile orta pencerelerin \%49,8'ine yanlış alarm vermiş, makro-$F_1$ değerleri ana deneydeki 0,86--0,89 düzeyinden 0,61--0,72 düzeyine düşmüştür. Ana deneyde yöntemler arasındaki farklar küçük iken, zor problemde fark açılmıştır: RF'nin alarm kararları diğer tüm yöntemlerden anlamlı biçimde daha az hatalıdır (McNemar, Holm düzeltmeli $p<10^{-29}$).
+
+\begin{table}[!ht]
+\centering
+\caption{Sınama 2: Yalnız parke ve toprak yollarda orta ile bozuk kalitenin ayrılması (5.020 pencere)}\label{tab:yuzey}
+\small
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Yöntem} & $R$ & FAR [\%95 GA] & FDR & FP & Makro-$F_1$\\
+\midrule
+Eşik & 0,879 & 0,872 \scriptsize[0,836; 0,906] & 0,769 & 3374 & -- \\
+ELM & 0,894 & 0,590 \scriptsize[0,518; 0,659] & 0,689 & 2283 & 0,652 \\
+SVM & 0,868 & 0,611 \scriptsize[0,548; 0,670] & 0,703 & 2362 & 0,614 \\
+RF & 0,874 & 0,498 \scriptsize[0,440; 0,558] & 0,657 & 1928 & 0,718 \\
+KNN & 1,000 & 1,000 \scriptsize[1,000; 1,000] & 0,771 & 3868 & 0,659 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\textwidth]{yuzey_far.pdf}
+\caption{Sınama 2'de yanlış alarm oranları ve \%95 güven aralıkları}\label{fig:yuzey}
+\end{figure}
+
+Bu sınamada KNN'nin yanlış alarm oranı 1,00 çıkmıştır; yani KNN her pencereye alarm vermiştir. Üç test turunun üçünde de iç doğrulama en küçük komşu sayısını ($k=3$) seçmiştir. Orta ve bozuk pencereler aynı zeminde çok benzer olduğundan birçok bozuk pencerenin en yakın üç komşusunun tamamı orta çıkmakta ve bu pencerelerin bozuk skoru tam olarak 0 olmaktadır. Bozuk pencerelerin \%10'undan fazlası 0 skor aldığında, \%90 yakalama kuralını sağlamanın tek yolu eşiği 0'a indirmektir; bu da her pencereye alarm verilmesi anlamına gelir. Diğer yöntemlerin skorları sürekli değerler aldığından bu durum yaşanmamıştır. KNN'nin makro-$F_1$ değeri (0,66) ikinci sıradadır; yani sorun sınıflandırmanın kendisinden çok, skorun \%90 kuralına uygun ince bir eşik seçimine izin vermeyecek kadar kaba olmasıdır.
+
+Bu sınama, ana deneydeki yüksek başarımın önemli bir kısmının zemin türü farkından kaynaklandığını göstermektedir. Aynı zeminde yol kalitesini tek geçişten ayırmak çok daha zordur. Kitle kaynaklı bir sistemde asfalt yollardaki gerçek çukurların da benzer bir zorluk yaratması beklenmektedir; bu nedenle sınıflandırma katmanı tek başına güvenilir bir hasar haritası üretemez.
+
+\section{Hipotezler Açısından Değerlendirme}\label{sec:hipotez}
+
+\textbf{H4a} (``Aynı ikili etiket uzayında en iyi makine öğrenmesi sınıflandırıcısı, bozuk yol tespitinde ivme eşiğinden daha yüksek $F_1$ değerine ulaşır.'') PVS veri setinde desteklenmiştir. En iyi yöntem olan RF'nin ikili $F_1$ değeri 0,938, eşik yönteminin ise 0,657'dir; fark McNemar testinde anlamlıdır. Dört makine öğrenmesi yönteminin dördü de eşik yönteminden daha yüksek ikili $F_1$ değerine ulaşmıştır. Bu sonuç, önerideki ana sınıflandırma veri seti olan RoadSens-4M'de ayrıca sınanacaktır.
+
+\textbf{H4b} (hız ve açısal hız özelliklerinin araç değişimindeki başarım düşüşünü azaltması) bu aşamada doğrudan sınanmamıştır. Bu hipotez, aynı modelin bu özellikler çıkarılarak yeniden eğitildiği bir karşılaştırma gerektirmektedir. Bununla birlikte RF'nin en önemli iki özelliğinin açısal hız özellikleri olması (Tablo~\ref{tab:onem}), bu özelliklerin sınıflandırmaya önemli katkı yaptığını düşündürmektedir.
+
+\textbf{H1--H3} karar katmanına ilişkindir ve nokta başına çok sayıda geçiş içeren pilot veri gerektirdiğinden bu aşamanın kapsamı dışındadır. Ancak bu raporun bulguları, karar katmanının gerekçesini somut olarak desteklemektedir: düşük titreşimli araçta kaçırılan hasarlar, hâlâ alarm üreten kasisler ve aynı zeminde yüksek kalan yanlış alarm oranı, tek bir geçişin kararıyla giderilemeyen hatalardır.
+
+\textbf{Literatürle karşılaştırma.} Wu vd. \cite{wu2020} çukur sınıfında RF ile 0,81 $F_1$ değeri bildirmiştir. Bu çalışmadaki ikili $F_1$ değerleri (0,90--0,94) daha yüksek olmakla birlikte iki sonuç doğrudan karşılaştırılmamalıdır: PVS'deki ``bozuk'' sınıfı çukuru değil, büyük ölçüde parke ve toprak yollardaki genel bozukluğu ifade etmektedir ve Sınama 2'de görüldüğü gibi bu sınıfın bir kısmı zemin farkından ayırt edilebilmektedir.
+
+\section{Sınırlılıklar}\label{sec:sinirlilik}
+
+Bu çalışmanın sonuçları aşağıdaki sınırlılıklar göz önünde bulundurularak yorumlanmalıdır:
+\begin{itemize}
+\item \textbf{Az sayıda araç ve sürüş:} Değerlendirme üç araç ve beş sürüşle yapılmıştır; araç 2 ve araç 3 birer sürüşle temsil edilmektedir. Araçlar arası genelleme sonuçları bu nedenle geniş belirsizlik taşımaktadır.
+\item \textbf{Etiket anlamı:} PVS'nin kalite etiketi çukur gibi belirli bir hasarı değil, genel yüzey bozukluğunu ifade etmektedir. Bozuk pencerelerin tamamı parke veya toprak yoldadır.
+\item \textbf{Pencere bağımlılığı:} Örtüşen ve aynı yol kesimine ait pencereler bağımsız değildir. Güven aralıkları blok bootstrap ile hesaplanmış, ancak McNemar $p$ değerleri iyimser olabilir.
+\item \textbf{Sabit çalışma noktası:} Tüm karşılaştırmalar \%90 yakalama düzeyinde yapılmıştır. Farklı yakalama düzeylerinde yöntemlerin sıralaması değişebilir.
+\item \textbf{Tek veri seti:} Önerideki RoadSens-4M ve Rajshahi deneyleri ile hız ve açısal hız özelliklerinin etkisini ölçen karşılaştırma (H4b) henüz yapılmamıştır.
+\item \textbf{Sınıf dengesi:} KNN'de sınıf dengeleme uygulanmamış, ELM'de yalnızca sigmoid etkinleştirme ve iki nöron sayısı denenmiştir; önerideki daha geniş aday kümeleri sonraki aşamada taranabilir.
+\end{itemize}
+
+% ##################################################################### 15sonuc_oneri.tex
+% =====================================================================
+\chapter{SONUÇLAR VE ÖNERİLER}\label{bol:sonuc}
+% =====================================================================
+
+Bu bölümde Tasarım Çalışması I kapsamında gerçekleştirilen çalışmanın genel değerlendirmesi yapılmakta, karşılaşılan zorluklar özetlenmekte ve projenin sonraki aşaması için öneriler sunulmaktadır.
+
+\section{Genel Değerlendirme}\label{sec:genel}
+
+Bu çalışmada, kitle kaynaklı yol hasarı tespitinde yanlış alarmları azaltmak için önerilen iki katmanlı sistemin birinci katmanı açık PVS veri seti üzerinde uygulanmıştır. Beş sürüşten elde edilen 5.343 pencerede 27 özellik çıkarılmış; eşik yöntemi ile ELM, SVM, RF ve KNN, bir aracın tamamen test için ayrıldığı ve ayarların yalnızca eğitim araçlarıyla ızgara araması ve iç doğrulamayla seçildiği bir düzende karşılaştırılmıştır. Elde edilen başlıca sonuçlar şunlardır:
+
+\begin{enumerate}
+\item Bozuk pencerelerin yaklaşık \%90'ının yakalandığı ortak çalışma noktasında dört makine öğrenmesi yönteminin dördü de yanlış alarm sayısını eşik yöntemine göre \%92--95 oranında azaltmıştır (917'den 43--75'e). Bu iyileşme tek bir yönteme özgü değildir ve istatistiksel olarak anlamlıdır.
+\item SVM, RF ve KNN arasındaki farklar ana deneyde istatistiksel olarak anlamlı bulunmamıştır. ELM ise bu üç yöntemden anlamlı biçimde daha fazla hatalı karar vermiş ve en düşük yakalama oranını üretmiştir.
+\item Eğitimde görülmeyen düşük titreşimli araçta tüm yöntemlerin yakalama oranı düşmüştür (eşik \%52, en iyi yöntem RF \%81). Sabit eşik yöntemi araca göre bir araçta hasarları kaçırmış, diğerinde ise yanlış alarm oranını \%46'ya çıkarmıştır.
+\item Makine öğrenmesi yöntemleri kasis kaynaklı yanlış alarmları \%83'ten \%9--22'ye indirmiş, ancak sıfırlayamamıştır.
+\item Zemin türünün sabit tutulduğu sınamada problem belirgin biçimde zorlaşmış, en iyi yöntem olan RF'nin bile yanlış alarm oranı \%50 düzeyinde kalmıştır. Bu sınamada RF diğer yöntemlerden anlamlı biçimde daha iyi sonuç vermiştir.
+\end{enumerate}
+
+Bu sonuçlar iki yönlü bir değerlendirmeyi desteklemektedir. Bir yandan, makine öğrenmesine dayalı tek geçişli sınıflandırma basit eşik yöntemine göre yanlış alarmı büyük ölçüde azaltmakta ve karar katmanına girdi olarak kullanılabilecek düzeydedir. Öte yandan, araçlar arası fark, kasisler ve aynı zemindeki kalite ayrımı tek bir geçişin kararıyla çözülememektedir. Bu bulgular, aynı noktadan geçen çok sayıda aracın kanıtını harita bilgisiyle birleştiren ikinci katmanın gerekliliğini somut olarak göstermektedir.
+
+TÜBİTAK önerisindeki hedeflerin bu aşamadaki durumu Tablo~\ref{tab:hedefdurum}'de özetlenmiştir.
+
+\begin{table}[!ht]
+\centering
+\caption{Öneri hedeflerinin Tasarım Çalışması I sonundaki durumu}\label{tab:hedefdurum}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{L{3.8cm}L{2.2cm}Y}
+\toprule
+\textbf{Hedef} & \textbf{Durum} & \textbf{Açıklama}\\
+\midrule
+1. Veri hazırlığı & Kısmen & PVS için okuma, hız hesabı, filtreleme, pencereleme ve 27 özellik tamamlandı; RoadSens-4M ve Rajshahi sonraki aşamada\\
+2. Sınıflandırma (H4a, H4b) & Kısmen & PVS'de beş yöntem karşılaştırıldı, H4a desteklendi; H4b karşılaştırması ve RoadSens-4M deneyi sonraki aşamada\\
+3. Harita bilgisi & Başlanmadı & OpenStreetMap kasis, trafik ışığı ve dur levhası verilerinin alınması\\
+4. Pilot veri & Başlanmadı & Sakarya'da en az 3 araçla tekrarlı geçişli veri toplama\\
+5. Karar katmanı (H1) & Başlanmadı & Pilot veriye bağlı\\
+6. Faktöriyel deney (H2, H3) & Başlanmadı & Pilot veriye bağlı\\
+7. Prototip panel & Başlanmadı & Karar katmanı sonuçlarına bağlı\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Karşılaşılan Zorluklar}\label{sec:zorluk}
+
+\begin{itemize}
+\item \textbf{Etiket şemalarının uyumsuzluğu:} Açık veri setleri farklı amaçlarla toplandığından etiketleri doğrudan birleştirilememiştir. PVS'deki kalite etiketinin çukura değil genel bozukluğa karşılık gelmesi, sınıf tanımlarının dikkatle yapılmasını ve sonuçların buna göre yorumlanmasını gerektirmiştir.
+\item \textbf{Yanıltıcı başarı riski:} Veri incelendiğinde bozuk pencerelerin tamamının asfalt dışı yollarda bulunduğu görülmüş ve bu durumun başarımı yapay olarak yükseltebileceği fark edilmiştir. Bu nedenle ek bir yüzey sınaması tasarlanmıştır.
+\item \textbf{Az sayıda araç:} Araç bazlı test yalnızca üç turla yapılabildiğinden ayar seçimi iki eğitim aracına dayanmakta ve yöntemler arasındaki küçük farklar kesin olarak ayırt edilememektedir.
+\item \textbf{Adil karşılaştırma:} Yanlış alarm oranı alarm eşiğine çok duyarlı olduğundan yöntemleri aynı yakalama düzeyine getiren bir eşik kuralı tanımlanmıştır. Bu kural KNN'nin kaba skorlarıyla zor sınamada uyumsuz çalışmış ve her pencereye alarm verilmesine yol açmıştır.
+\item \textbf{Test verisinin korunması:} Ölçekleme, ayar seçimi ve alarm eşiğinin test aracını hiç görmeden belirlenmesi için iç içe bir değerlendirme düzeni kurulması gerekmiştir.
+\end{itemize}
+
+\section{Gelecekteki Çalışmalar için Öneriler}\label{sec:oneri}
+
+Projenin sonraki aşamasında (Tasarım Çalışması II ve TÜBİTAK 2209-A takvimi) aşağıdaki çalışmalar önerilmektedir:
+\begin{enumerate}
+\item \textbf{Sınıflandırma katmanının tamamlanması:} PVS'nin kalan dört sürüşünün eklenmesi, önerideki ana veri seti RoadSens-4M'de oturum bazlı beş katlı değerlendirmenin ve Rajshahi verisinde çukur ile kasis ayrımının yapılması.
+\item \textbf{H4b karşılaştırması:} Hız ve açısal hız özellikleri çıkarılarak aynı deneyin tekrarlanması ve araç değişimindeki düşüşe etkisinin ölçülmesi.
+\item \textbf{Değerlendirmenin genişletilmesi:} Sonuçların 0,80 ve 0,95 yakalama düzeylerinde de raporlanması; KNN gibi kaba skor üreten yöntemler için olasılık kalibrasyonu veya daha büyük komşu sayılarının zorunlu tutulması.
+\item \textbf{Araçlar arası farkın azaltılması:} Özelliklerin araç başına titreşim düzeyine göre normalleştirilmesinin veya hıza göre ölçeklenmesinin denenmesi.
+\item \textbf{Harita bilgisi:} Pilot güzergâh için OpenStreetMap'ten kasis, trafik ışığı ve dur levhası konumlarının alınması ve sahadaki kasislerin haritada bulunma oranının ölçülmesi.
+\item \textbf{Pilot veri toplama:} Sakarya'da 2--3 km'lik bir güzergâhta, en az 3 araçla, telefon ve IoT sensör düğümü kullanılarak, nokta başına en az 30 geçiş içeren ve video ile etiketlenmiş bir veri setinin oluşturulması.
+\item \textbf{Karar katmanı ve faktöriyel deney:} Bu raporda en iyi sonuçları veren sınıflandırıcıların çıktılarıyla (\ref{eq:sp}) puanının hesaplanması, ``en az $k$ bildirim'' kuralıyla karşılaştırılması ve sorunsuz geçiş ile yol bağlamının etkisinin 2$\times$2 faktöriyel deneyle ölçülmesi.
+\item \textbf{Prototip:} Yol noktalarını puan, gözlem sayısı ve son gözlem zamanıyla listeleyen harita tabanlı bir inceleme panelinin geliştirilmesi.
+\end{enumerate}
+
+% ##################################################################### 16ekler.tex
+% =====================================================================
+\chapter{EKLER}\label{bol:ekler}
+% =====================================================================
+
+\section{Kod Deposu ve Veri}
+
+Çalışmada kullanılan kodlar (\texttt{deney1.py}, \texttt{deney2.py}), sonuç dosyaları ve rapordaki tablo ile şekilleri üreten betikler aşağıdaki depoda paylaşılacaktır:
+
+\noindent Kod deposu: \expandafter\url\expandafter{\githublink}
+
+PVS veri seti Kaggle üzerinden açık olarak erişilebilir durumdadır \cite{menegazzo2020pvs}. Her sürüş için \texttt{dataset\_gps\_mpu\_left.csv} ve \texttt{dataset\_labels.csv} dosyaları kullanılmıştır.
+
+\section{ELM Sınıfının Kodu}
+
+ELM yöntemi scikit-learn kütüphanesinde bulunmadığından (\ref{eq:elmH}) ve (\ref{eq:elmbeta}) eşitliklerine göre NumPy ile kodlanmıştır (Kod~\ref{lst:elm}). Rastgele giriş ağırlıkları 79. satırda üretilmekte, çıkış ağırlıkları 88. satırda tek bir doğrusal sistem çözümüyle bulunmaktadır.
+
+\begin{lstlisting}[caption={\texttt{deney2.py} içindeki ELM sınıfı},label={lst:elm},firstnumber=64]
+class ELM:
+    """Extreme Learning Machine (Huang vd., 2006).
+    Giriş -> gizli katman ağırlıkları RASTGELE seçilir ve hiç değiştirilmez.
+    Yalnızca gizli -> çıkış ağırlıkları (beta) tek bir hesapla bulunur:
+        beta = (H' W H + λ I)^-1 H' W T
+    H: gizli katman çıkışları, T: hedefler (her sınıf için 1/0), W: sınıf ağırlıkları, λ: düzenleme."""
+    def __init__(self, n_hidden=300, lam=1.0, seed=SEED):
+        self.n_hidden, self.lam, self.seed = n_hidden, lam, seed
+
+    def _H(self, X):
+        return 1.0 / (1.0 + np.exp(-(X @ self.Win + self.b)))     # sigmoid etkinleştirme
+
+    def fit(self, X, y):
+        rng = np.random.default_rng(self.seed)
+        self.classes_ = np.unique(y)
+        self.Win = rng.normal(0, 1, (X.shape[1], self.n_hidden))   # rastgele giriş ağırlıkları
+        self.b = rng.normal(0, 1, self.n_hidden)
+        H = self._H(X)
+        T = (y[:, None] == self.classes_[None, :]).astype(float)   # one-hot hedef
+        # sınıf dengesizliği: az olan sınıfa daha büyük ağırlık (class_weight="balanced" gibi)
+        cnt = {c: np.sum(y == c) for c in self.classes_}
+        w = np.array([len(y) / (len(self.classes_) * cnt[c]) for c in y])
+        HW = H * w[:, None]
+        A = H.T @ HW + self.lam * np.eye(self.n_hidden)
+        self.beta = np.linalg.solve(A, HW.T @ T)
+        return self
+
+    def decision_function(self, X):
+        return self._H(X) @ self.beta
+
+    def predict(self, X):
+        return self.classes_[np.argmax(self.decision_function(X), axis=1)]
+\end{lstlisting}
+
+\section{İç İçe Değerlendirme Döngüsü}
+
+Algoritma~\ref{alg:icice}'in koddaki karşılığı Kod~\ref{lst:dongu}'de verilmiştir. Dış döngü 164. satırda test aracını ayırmakta, iç döngü 180--188. satırlarda ızgara aramasını yalnızca iki eğitim aracıyla yürütmekte, test aracı yalnızca 192. satırda kullanılmaktadır.
+
+\begin{lstlisting}[caption={\texttt{deney2.py} içindeki dış ve iç döngü},label={lst:dongu},firstnumber=164]
+    for test in araclar:                               # ---- dış döngü: bir aracı sakla
+        tr, te = D[D.arac != test], D[D.arac == test]
+        Xtr, ytr, Xte, yte = tr[F].to_numpy(float), tr.y.to_numpy(str), te[F].to_numpy(float), te.y.to_numpy(str)
+        pos_tr, pos_te = (ytr == POZ), (yte == POZ)
+        tur = {"test": test, "n_test": int(len(te)), "yontemler": {}}
+
+        # Eşik yöntemi: τ eğitimde bozukların %90'ını yakalayacak şekilde
+        T = d1.pick_threshold(tr.acc_z_maxabs.values, pos_tr)
+        alarm = te.acc_z_maxabs.values >= T
+        kayit["Eşik"]["alarm"] += list(alarm); kayit["Eşik"]["y"] += list(yte); kayit["Eşik"]["arac"] += [test] * len(te)
+        tur["yontemler"]["Eşik"] = {"ayar": {"tau": round(float(T), 3)}, **d1.binary_metrics(alarm, pos_te)}
+
+        ic_araclar = list(tr.arac.unique())            # eğitimdeki iki araç
+        for ad in ["ELM", "SVM", "RF", "KNN"]:
+            # ---- iç doğrulama: her ayar için bir eğitim aracıyla eğit, diğerinde dene (2 iç tur)
+            en_iyi = None
+            for ayar in AYARLAR[ad]:
+                ic_skor, ic_tahmin = np.zeros(len(tr)), np.empty(len(tr), dtype=object)
+                for v in ic_araclar:
+                    m_tr, m_va = (tr.arac != v).values, (tr.arac == v).values
+                    t_, s_ = egit_ve_skorla(ad, ayar, Xtr[m_tr], ytr[m_tr], Xtr[m_va], POZ)
+                    ic_tahmin[m_va], ic_skor[m_va] = t_, s_
+                f1 = f1_score(ytr, ic_tahmin.astype(str), labels=SINIFLAR, average="macro", zero_division=0)
+                if en_iyi is None or f1 > en_iyi[0]:
+                    en_iyi = (f1, ayar, ic_skor.copy())
+            f1_ic, ayar, ic_skor = en_iyi
+            esik = d1.pick_threshold(ic_skor, pos_tr)  # alarm eşiği: iç doğrulama skorlarında %90
+            # ---- seçilen ayarla iki eğitim aracının tamamında eğit, saklanan araçta dene
+            tahmin, skor = egit_ve_skorla(ad, ayar, Xtr, ytr, Xte, POZ)
+            alarm = skor >= esik
+            k = kayit[ad]
+            k["alarm"] += list(alarm); k["y"] += list(yte); k["tahmin"] += list(tahmin); k["arac"] += [test] * len(te)
+            tur["yontemler"][ad] = {"ayar": ayar, "ic_makroF1": round(float(f1_ic), 3),
+                                    "makroF1": float(f1_score(yte, tahmin, labels=SINIFLAR, average="macro", zero_division=0)),
+                                    **d1.binary_metrics(alarm, pos_te)}
+            print(f"  test={test:6s} {ad:4s} ayar={ayar} R={tur['yontemler'][ad]['R']:.2f} FAR={tur['yontemler'][ad]['FAR']:.3f}")
+\end{lstlisting}
+
+\section{Deney 1 Sürüş Bazlı Test Ayrıntıları}
+
+\begin{table}[!ht]
+\centering
+\caption{Deney 1 sürüş bazlı testte her sürüşün sonuçları (yakalama oranı / yanlış alarm oranı)}\label{tab:deney1surus}
+\small
+\begin{tabular}{lrcccc}
+\toprule
+\textbf{Test sürüşü} & \textbf{Pencere} & $\tau$ & \textbf{Eşik} & \textbf{RF} & \textbf{RF makro-$F_1$}\\
+\midrule
+PVS 1 & 1170 & 2,21 & 0,90 / 0,166 & 0,92 / 0,012 & 0,877 \\
+PVS 2 & 1315 & 2,04 & 0,97 / 0,162 & 0,99 / 0,002 & 0,981 \\
+PVS 3 & 888 & 2,18 & 0,94 / 0,103 & 0,91 / 0,003 & 0,916 \\
+PVS 4 & 1016 & 2,58 & 0,52 / 0,049 & 0,80 / 0,016 & 0,837 \\
+PVS 7 & 954 & 2,18 & 0,93 / 0,461 & 0,68 / 0,007 & 0,879 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+PVS 4 ve PVS 7, araçlarının tek sürüşü olduğundan sürüş bazlı testte de eğitimde görülmemiş bir araçla test edilmektedir. Bu iki sürüşte eşik yöntemi araç bazlı testtekiyle aynı eşik değerlerini almış ve aynı sonuçları vermiştir.
+
+
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{KAYNAKLAR}
+% Generated by IEEEtran.bst, version: 1.14 (2015/08/26)
+\begin{thebibliography}{10}
+\providecommand{\url}[1]{#1}
+\csname url@samestyle\endcsname
+\providecommand{\newblock}{\relax}
+\providecommand{\bibinfo}[2]{#2}
+\providecommand{\BIBentrySTDinterwordspacing}{\spaceskip=0pt\relax}
+\providecommand{\BIBentryALTinterwordstretchfactor}{4}
+\providecommand{\BIBentryALTinterwordspacing}{\spaceskip=\fontdimen2\font plus
+\BIBentryALTinterwordstretchfactor\fontdimen3\font minus
+  \fontdimen4\font\relax}
+\providecommand{\BIBforeignlanguage}[2]{{%
+\expandafter\ifx\csname l@#1\endcsname\relax
+\typeout{** WARNING: IEEEtran.bst: No hyphenation pattern has been}%
+\typeout{** loaded for the language `#1'. Using the pattern for}%
+\typeout{** the default language instead.}%
+\else
+\language=\csname l@#1\endcsname
+\fi
+#2}}
+\providecommand{\BIBdecl}{\relax}
+\BIBdecl
+
+\bibitem{belediye5393}
+\BIBentryALTinterwordspacing
+{T.C. Resmî Gazete}, ``5393 sayılı belediye kanunu,'' Resmî Gazete, Sayı:
+  25874, 13 Temmuz 2005, 2005. [Online]. Available:
+  \url{https://www.mevzuat.gov.tr}
+\BIBentrySTDinterwordspacing
+
+\bibitem{buyuksehir5216}
+\BIBentryALTinterwordspacing
+------, ``5216 sayılı büyükşehir belediyesi kanunu,'' Resmî Gazete,
+  Sayı: 25531, 23 Temmuz 2004, 2004. [Online]. Available:
+  \url{https://www.mevzuat.gov.tr}
+\BIBentrySTDinterwordspacing
+
+\bibitem{cbk4}
+\BIBentryALTinterwordspacing
+------, ``4 sayılı bağlı, İlgili, İlişkili kurum ve kuruluşlar ile
+  diğer kurum ve kuruluşların teşkilatı hakkında cumhurbaşkanlığı
+  kararnamesi,'' Resmî Gazete, Sayı: 30479, 15 Temmuz 2018, 2018. [Online].
+  Available: \url{https://www.mevzuat.gov.tr}
+\BIBentrySTDinterwordspacing
+
+\bibitem{sattar2018review}
+S.~Sattar, S.~Li, and M.~Chapman, ``Road surface monitoring using smartphone
+  sensors: A review,'' \emph{Sensors}, vol.~18, no.~11, p. 3845, 2018.
+
+\bibitem{kalkinma12}
+\BIBentryALTinterwordspacing
+{T.C. Cumhurbaşkanlığı Strateji ve Bütçe Başkanlığı}, ``On İkinci
+  kalkınma planı (2024--2028),'' Ankara, 2023. [Online]. Available:
+  \url{https://www.sbb.gov.tr/wp-content/uploads/2023/12/On-Ikinci-Kalkinma-Plani_2024-2028_11122023.pdf}
+\BIBentrySTDinterwordspacing
+
+\bibitem{sanayi2030}
+\BIBentryALTinterwordspacing
+{T.C. Sanayi ve Teknoloji Bakanlığı}, ``2030 sanayi ve teknoloji
+  stratejisi,'' Ankara, 2025. [Online]. Available:
+  \url{https://www.sanayi.gov.tr/assets/pdf/plan-program/2030SanayiveTeknolojiStratejisi.pdf}
+\BIBentrySTDinterwordspacing
+
+\bibitem{mohan2008nericell}
+P.~Mohan, V.~N. Padmanabhan, and R.~Ramjee, ``Nericell: Rich monitoring of road
+  and traffic conditions using mobile smartphones,'' in \emph{Proceedings of
+  the 6th ACM Conference on Embedded Networked Sensor Systems (SenSys '08)},
+  2008, pp. 323--336.
+
+\bibitem{mednis2011}
+A.~Mednis, G.~Strazdins, R.~Zviedris, G.~Kanonirs, and L.~Selavo, ``Real time
+  pothole detection using {Android} smartphones with accelerometers,'' in
+  \emph{2011 International Conference on Distributed Computing in Sensor
+  Systems and Workshops (DCOSS)}, 2011.
+
+\bibitem{wu2020}
+C.~Wu, Z.~Wang, S.~Hu, J.~Lepine, X.~Na, D.~Ainalis, and M.~Stettler, ``An
+  automated machine-learning approach for road pothole detection using
+  smartphone sensor data,'' \emph{Sensors}, vol.~20, no.~19, p. 5564, 2020.
+
+\bibitem{varona2020}
+B.~Varona, A.~Monteserin, and A.~Teyseyre, ``A deep learning approach to
+  automatic road surface monitoring and pothole detection,'' \emph{Personal and
+  Ubiquitous Computing}, vol.~24, no.~4, pp. 519--534, 2020.
+
+\bibitem{eriksson2008pothole}
+J.~Eriksson, L.~Girod, B.~Hull, R.~Newton, S.~Madden, and H.~Balakrishnan,
+  ``The {Pothole Patrol}: Using a mobile sensor network for road surface
+  monitoring,'' in \emph{Proceedings of the 6th International Conference on
+  Mobile Systems, Applications, and Services (MobiSys '08)}, 2008, pp. 29--39.
+
+\bibitem{kalim2016crater}
+F.~Kalim, J.~P. Jeong, and M.~U. Ilyas, ``{CRATER}: A crowd sensing application
+  to estimate road conditions,'' \emph{IEEE Access}, vol.~4, pp. 8317--8326,
+  2016.
+
+\bibitem{li2019crowd}
+X.~Li, D.~Huo, D.~W. Goldberg, T.~Chu, Z.~Yin, and T.~Hammond, ``Embracing
+  crowdsensing: An enhanced mobile sensing solution for road anomaly
+  detection,'' \emph{ISPRS International Journal of Geo-Information}, vol.~8,
+  no.~9, p. 412, 2019.
+
+\bibitem{zhong2019}
+W.~Zhong, Q.~Suo, F.~Ma, Y.~Hou, A.~Gupta, C.~Qiao, and L.~Su, ``A
+  reliability-aware vehicular crowdsensing system for pothole profiling,''
+  \emph{Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous
+  Technologies}, vol.~3, no.~4, p. Article 160, 2019.
+
+\bibitem{sattar2022}
+S.~Sattar, S.~Li, and M.~Chapman, ``Probabilistic-based crowdsourcing technique
+  for road surface anomaly detection,'' \emph{The International Archives of the
+  Photogrammetry, Remote Sensing and Spatial Information Sciences}, vol.
+  XLIII-B4-2022, pp. 281--286, 2022.
+
+\bibitem{menegazzo2020pvs}
+J.~Menegazzo and A.~von Wangenheim, ``Multi-contextual and multi-aspect
+  analysis for road surface type classification through inertial sensors and
+  deep learning,'' in \emph{2020 X Brazilian Symposium on Computing Systems
+  Engineering (SBESC)}.\hskip 1em plus 0.5em minus 0.4em\relax IEEE, 2020, pp.
+  1--8, veri seti:
+  \url{https://www.kaggle.com/datasets/jefmenegazzo/pvs-passive-vehicular-sensors-datasets}.
+
+\bibitem{harris2020numpy}
+C.~R. Harris, K.~J. Millman, S.~J. van~der Walt \emph{et~al.}, ``Array
+  programming with {NumPy},'' \emph{Nature}, vol. 585, pp. 357--362, 2020.
+
+\bibitem{mckinney2010pandas}
+W.~McKinney, ``Data structures for statistical computing in {Python},'' in
+  \emph{Proceedings of the 9th Python in Science Conference}, 2010, pp. 56--61.
+
+\bibitem{virtanen2020scipy}
+P.~Virtanen, R.~Gommers, T.~E. Oliphant \emph{et~al.}, ``{SciPy} 1.0:
+  Fundamental algorithms for scientific computing in {Python},'' \emph{Nature
+  Methods}, vol.~17, pp. 261--272, 2020.
+
+\bibitem{pedregosa2011sklearn}
+F.~Pedregosa, G.~Varoquaux, A.~Gramfort, V.~Michel, B.~Thirion, O.~Grisel,
+  M.~Blondel, P.~Prettenhofer, R.~Weiss, V.~Dubourg, J.~Vanderplas, A.~Passos,
+  D.~Cournapeau, M.~Brucher, M.~Perrot, and {\'E}.~Duchesnay, ``Scikit-learn:
+  Machine learning in {Python},'' \emph{Journal of Machine Learning Research},
+  vol.~12, pp. 2825--2830, 2011.
+
+\bibitem{hunter2007matplotlib}
+J.~D. Hunter, ``Matplotlib: A {2D} graphics environment,'' \emph{Computing in
+  Science \& Engineering}, vol.~9, no.~3, pp. 90--95, 2007.
+
+\bibitem{gelman2013}
+A.~Gelman, J.~B. Carlin, H.~S. Stern, D.~B. Dunson, A.~Vehtari, and D.~B.
+  Rubin, \emph{Bayesian Data Analysis}, 3rd~ed.\hskip 1em plus 0.5em minus
+  0.4em\relax CRC Press, 2013.
+
+\bibitem{haklay2008osm}
+M.~Haklay and P.~Weber, ``{OpenStreetMap}: User-generated street maps,''
+  \emph{IEEE Pervasive Computing}, vol.~7, no.~4, pp. 12--18, 2008.
+
+\bibitem{khandakar2026roadsens}
+A.~Khandakar, D.~G. Michelson, S.~G. Rabbani, F.~B. Shafi, M.~F. Ahamed, K.~R.
+  Rahman, M.~A. Rahman, M.~F. Nabi, M.~A. Ayari, K.~Khan, and P.~N. Suganthan,
+  ``{RoadSens-4M}: A multimodal smartphone \& camera dataset for holistic
+  roadway analysis,'' \emph{Scientific Data}, vol.~13, p. 1036, 2026.
+
+\bibitem{khandakar2025rajshahi}
+A.~Khandakar, D.~G. Michelson, M.~Naznine, A.~Salam, M.~Nahiduzzaman, K.~M.
+  Khan, P.~N. Suganthan, M.~A. Ayari, H.~Menouar, and J.~Haider, ``Harnessing
+  smartphone sensors for enhanced road safety: A comprehensive dataset and
+  review,'' \emph{Scientific Data}, vol.~12, p. 418, 2025.
+
+\bibitem{huang2006elm}
+G.-B. Huang, Q.-Y. Zhu, and C.-K. Siew, ``Extreme learning machine: Theory and
+  applications,'' \emph{Neurocomputing}, vol.~70, no. 1--3, pp. 489--501, 2006.
+
+\bibitem{cortes1995svm}
+C.~Cortes and V.~Vapnik, ``Support-vector networks,'' \emph{Machine Learning},
+  vol.~20, no.~3, pp. 273--297, 1995.
+
+\bibitem{breiman2001rf}
+L.~Breiman, ``Random forests,'' \emph{Machine Learning}, vol.~45, no.~1, pp.
+  5--32, 2001.
+
+\bibitem{cover1967knn}
+T.~Cover and P.~Hart, ``Nearest neighbor pattern classification,'' \emph{IEEE
+  Transactions on Information Theory}, vol.~13, no.~1, pp. 21--27, 1967.
+
+\bibitem{sokolova2009}
+M.~Sokolova and G.~Lapalme, ``A systematic analysis of performance measures for
+  classification tasks,'' \emph{Information Processing \& Management}, vol.~45,
+  no.~4, pp. 427--437, 2009.
+
+\bibitem{kunsch1989}
+H.~R. K{\"u}nsch, ``The jackknife and the bootstrap for general stationary
+  observations,'' \emph{The Annals of Statistics}, vol.~17, no.~3, pp.
+  1217--1241, 1989.
+
+\bibitem{efron1993}
+B.~Efron and R.~J. Tibshirani, \emph{An Introduction to the Bootstrap}.\hskip
+  1em plus 0.5em minus 0.4em\relax Chapman \& Hall/CRC, 1993.
+
+\bibitem{mcnemar1947}
+Q.~McNemar, ``Note on the sampling error of the difference between correlated
+  proportions or percentages,'' \emph{Psychometrika}, vol.~12, no.~2, pp.
+  153--157, 1947.
+
+\bibitem{aickin1996holm}
+M.~Aickin and H.~Gensler, ``Adjusting for multiple testing when reporting
+  research results: The {Bonferroni} vs {Holm} methods,'' \emph{American
+  Journal of Public Health}, vol.~86, no.~5, pp. 726--728, 1996.
+
+\end{thebibliography}
+
+\end{document}
